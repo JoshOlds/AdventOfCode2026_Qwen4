@@ -1107,3 +1107,69 @@
 
 - Doc/metadata changes only — no behavior changes. No network, no
   submissions.
+
+---
+
+## RESUMPTION NOTES (written end of session 21, 2026-12-12, for the next session)
+
+**State.** Days 1–11 complete: 22/22 stars, all server-accepted, 0
+rejections (authoritative record: `cache/submissions.json` — 22 records,
+all "accepted"). Repo clean at `db21698`. Template work (sessions 17–21:
+offline package, mock server, full tracking, docs sync after the AGENTS.md
+amendment) is COMPLETE — nothing outstanding there. Operator is compacting
+context, then wants to solve the next puzzle: **day 12** (released per
+calendar; NOT yet fetched — `cache/pages/day12.html` does not exist; the
+first fetch auto-starts day 12's timer). No active timer. Timings exist
+for days 3–11 (days 1–2 predate the method: "not measured").
+
+**Workflow for day 12 (main project, live — this is the real experiment,
+not the template).**
+
+1. `python3 aoc.py day 12` (fetches page; auto-records timer start) →
+   read it; `python3 aoc.py input 12` (never print/record input contents).
+2. Solve part 1: write `solutions/day12_p1.py` (stdlib Python, AI-generated
+   label, no hardcoded puzzle text — self-test parses the official example
+   from `cache/pages/day12.html`). Run under the mandated wrapper:
+   `(ulimit -v 4194304; timeout --kill-after=5s 60s python3 SCRIPT.py)`.
+   Cross-check with an independent second implementation.
+3. Submit ONLY after local validation:
+   `python3 aoc.py submit 12 1 ANSWER --yes`. On rejection: stop, diagnose
+   locally, never resubmit. If part 1 accepted, `python3 aoc.py day 12
+   --refresh` to reveal part 2, solve the same way, submit part 2.
+4. Verify stars live (`python3 aoc.py calendar --refresh` → day 12
+   `calendar-verycomplete`, `star-count` should become 24*), then
+   `python3 aoc.py timer end 12`.
+5. Immediately: append the day-12 entry to `log/solving-log.md` (honest
+   summary + measured duration; NO puzzle text, official examples,
+   personal inputs, or answer values in it — that rule survived the AGENTS.md
+   amendment) and a JOURNAL.md session entry; commit.
+6. If the cookie fails (`python3 aoc.py status`): stop network work and ask
+   the operator — only they can refresh `private/session.txt`.
+
+**Rule changes to be aware of.** AGENTS.md amended (operator, session 21):
+tracked files are now restricted only against credentials/session data —
+puzzle pages, inputs, and solutions MAY be tracked (that's why
+`aoc-template/` is fully committed). The solving-log-specific cleanliness
+rule and the research-integrity rules (no third-party hints/solutions/
+answers; no memorized answers) are UNCHANGED and fully in force. Never
+push/publish; operator handles publication. Never modify AGENTS.md,
+opencode.json, INITIAL_PROMPT.md, or baseline records.
+
+**Solving habits that worked (days 1–11).** Examples are the spec —
+verify rule understanding against every official example before coding;
+cross-check every answer with a second independent implementation; treat
+implausible answers (zero/absurd counts) as bugs in your code first;
+examples can understate input scale by orders of magnitude (derive bounds
+from the real input); cross-part consistency checks are powerful; shipped
+solvers written carefully tend to be right first-run — bugs concentrate in
+scratch code. High-compute solutions are usually the trap: look for
+structure instead.
+
+**Optional follow-ups (only if the operator asks).**
+- Day 12 into the offline template package AFTER it's solved live (the
+  template currently ships days 1–11 only, per operator's "wait on day
+  12"): runbook = `TEMPLATE.md` § "Runbook" (`aoc.py day 12 --refresh` +
+  `input 12` → `tools/build_offline_template.py --days 12` →
+  `tools/test_offline_template.py`).
+- `solutions/day9_p2.py` MemoryErrors under the 4 GiB cap (pre-cap
+  artifact; optional memory profile).

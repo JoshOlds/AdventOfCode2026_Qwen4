@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–8 complete (16/16 stars, server-accepted)
+## Status: Days 1–9 complete (18/18 stars, server-accepted)
 
 ---
 
@@ -600,3 +600,57 @@
 **Next**
 
 - Day 9 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 13: Day 9 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Proceed with Day 9."
+
+**Day 9 — Peaceful Parlor**
+
+- Timer: started at first engagement (12:57:44), ended after live
+  verification (13:13:10). **Total measured solving time: 15m 25s.**
+- Part 1 (deduce damaged traces from "exactly two connections" local
+  rules, sum print times over deduced tiles): constraint propagation
+  to a fixpoint with two rules (two neighbors connect into a tile →
+  forced; only two directions possible → forced). Reproduced both
+  worked examples' final grids cell-for-cell and all three stated
+  times. **Accepted first attempt.**
+- Part 2 (fill every remaining trace so all traces form one closed
+  loop): local rules stall (~1900 tiles undetermined), so built a
+  constraint-propagation + backtracking search over used/eliminated
+  edge states, with premature-loop-closure pruning (any closed loop
+  while tiles remain undetermined is a contradiction, since the single
+  loop must cover every non-obstruction tile). Solved in ~20s.
+  **Accepted first attempt.**
+- Verification of part 2, three ways: both part-2 example solutions
+  and times reproduced exactly; the result passes an independent
+  check (all connections mutual, loop walk visits every trace exactly
+  once); an exhaustive re-run confirmed the completion is unique
+  (search exhausted, exactly one solution).
+- Churn: two prototype snags caught by self-tests — a list-of-lists
+  vs strings comparison that masqueraded as a wrong answer, and a
+  recursion-depth limit on the 140x140 grid (fixed with a large-stack
+  thread). Shipped solvers correct on first run.
+- Live verification: day 9 page stars completed (`star-count` now 18*
+  cumulative), calendar marks day 9 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solvers parse official examples/parameters from the git-
+  ignored cache (no official content in tracked files). Personal
+  answer values remain out of tracked files.
+
+**Artifacts**
+
+- `solutions/day9_p1.py`, `solutions/day9_p2.py`
+- `log/timings.json` (day 9 record added)
+- `log/solving-log.md` day 9 entry (written immediately, per rules)
+
+**Next**
+
+- Day 10 when the operator says go.

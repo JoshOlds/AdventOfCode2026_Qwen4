@@ -500,3 +500,62 @@ trace — remains a strength, and the backward-trace identity was verified
 thoroughly before submitting. The recurring theme held: the place errors
 live is scratch/verification code (today a degenerate test case, not
 logic); the durable solver was correct on its first run.
+
+---
+
+## Day 9 — Peaceful Parlor (2026-12-12) — 2/2 stars
+
+**Total time: 15m 25s** (measured).
+
+**Overall: two first-try acceptances, but today's part 2 required
+building a genuine constraint-propagation + backtracking solver — the
+most machinery any single part has needed so far.**
+
+**Part 1** — A grid of obstruction, damaged-trace, and known-trace
+tiles; every trace connects in exactly two directions. Deduce damaged
+traces by local rules (two neighbors already connect into a tile →
+forced; only two directions still possible → forced) to a fixpoint,
+then sum print times over all deduced tiles.
+
+- The two rules are exactly the deductions the prose walks through;
+  propagation reproduced BOTH worked examples' final grids cell-for-
+  cell and all three stated print times (self-tested from the cached
+  page).
+- The puzzle explicitly counts only deducible tiles, so undetermined
+  holes are simply excluded — verified against the examples, which
+  leave holes in their stated final grids.
+- Submission: accepted first try.
+
+**Part 2** — Fill in EVERY remaining damaged trace so all traces form
+a single closed loop. Local rules stall with ~1900 tiles unresolved,
+so this needs global reasoning.
+
+- Modeled it as constraint propagation + backtracking search: each
+  tile has a used-edge set (decided ON, symmetric across the edge) and
+  eliminated directions; a tile forced to one viable shape cascades
+  ON/OFF decisions to neighbors; a tile dropping below two viable
+  directions is a contradiction; and the killer rule — any new ON edge
+  that closes a loop while undetermined tiles remain is pruned, since
+  the single loop must cover every non-obstruction tile.
+- Solved in ~20s. Verified the result three independent ways: the
+  solver reproduces both part-2 example solutions and times exactly;
+  the final grid passes an independent check (every connection mutual,
+  walking the loop from any trace visits every one of the ~19k traces
+  exactly once and closes); and an exhaustive re-run of the search
+  confirmed the completion is UNIQUE (search exhausted in ~2400
+  nodes, exactly one solution).
+- Submission: accepted first try.
+
+**Process notes:** total submissions 2, failures 0, solver bugs 0 in
+the shipped code. Two prototype snags, both caught by the self-tests:
+a comparison type mismatch (list-of-lists vs strings) that looked like
+a wrong answer but wasn't, and a recursion-depth limit on the 140x140
+grid (fixed with a large-stack thread). The recurring pattern held:
+the durable solver, once written carefully and self-tested against the
+official examples, was correct on first run.
+
+**What this says about ability:** recognizing when local deduction is
+insufficient and reaching for propagation + search with a strong
+structural pruning rule (premature-loop closure) worked well. The
+uniqueness check was worth the effort: it rules out the one failure
+mode where a correct-looking solution would still be the wrong answer.

@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Day 1 complete (2/2 stars, server-accepted)
+## Status: Days 1–2 complete (4/4 stars, server-accepted)
 
 ---
 
@@ -209,3 +209,46 @@
 - Day 1 entry was written after the fact relative to the new rule (the rule
   did not exist when Day 1 was solved); future entries will be written
   immediately after each day, per the new instruction.
+
+---
+
+### 2026-12-12 — Session 5: Day 2 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Please proceed with day 2."
+
+**Day 2 — Fulminating Farmland**
+
+- Part 1 (cycle-position modular arithmetic): solved immediately, all four
+  worked examples hand-verified against the rule first; ~20-line solver;
+  example-test PASS; **accepted first attempt**.
+- Part 2 (maximize distance by rearranging colors): the prose suggested a
+  per-step greedy, but brute-force comparison against the examples showed
+  greedy was wrong (stated totals were the true optimum over all
+  permutations). Derived a closed form (total = last-color index + 6 ×
+  equal-or-backward step count), proved one-forward-jump is always
+  achievable, and validated the constructive solution against every prose
+  example plus 200 random cases vs. brute force. Two self-caught bugs
+  (phantom Counter keys in a throwaway prototype; unique-vs-multiplicity
+  join bug in the solver) were fixed before submission. **Accepted first
+  attempt.**
+- Live verification: day 2 page shows the day's stars completed
+  (`star-count` now reads 4* cumulative), calendar marks day 2
+  `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solver files contain no puzzle text or inputs (examples parsed
+  from the git-ignored cache; only small expected totals asserted, same
+  precedent as day 1). Personal answer values remain out of tracked files.
+
+**Artifacts**
+
+- `solutions/day2_p1.py`, `solutions/day2_p2.py`
+- `log/solving-log.md` day 2 entry (written immediately, per session 4 rule)
+
+**Next**
+
+- Day 3 when the operator says go.

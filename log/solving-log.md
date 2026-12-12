@@ -62,3 +62,69 @@ puzzles with worked examples, the solve-and-validate loop (example test →
 edge-case check → submit) works first-try. The main failure mode avoided
 here was submitting an ambiguity-prone answer without checking tie
 boundaries — worth keeping as a standing check for counting puzzles.
+
+---
+
+## Day 2 — Fulminating Farmland (2026-12-12) — 2/2 stars
+
+**Overall: part 1 easy, part 2 genuinely insightful. Two first-try
+acceptances, zero wrong submissions — but part 2 took real derivation and
+two self-caught bugs.**
+
+**Part 1** — Robot travels a repeating 6-color waypoint cycle; each
+instruction moves to the next waypoint of the given color; sum the distances.
+
+- Understanding: immediate (modular arithmetic on cycle positions). I
+  hand-verified all four worked examples against my rule before writing
+  code — all matched.
+- Code: ~20 lines, written once, correct on first run.
+- One code-quality wrinkle: my example-parsing regex initially didn't match
+  the cached HTML (inline `<em>` tags); the solver's hand-checked fallback
+  covered it, and I fixed the parser afterward. No effect on the answer.
+- Submission: accepted first try.
+
+**Part 2** — Rearrange the program's colors to maximize total distance.
+This was the first day requiring real thought.
+
+- **The prose misled me at first.** The story describes a per-step greedy
+  trick ("always use the instruction that moves furthest"). I implemented
+  exactly that — and a brute-force check over all permutations of the small
+  examples showed greedy did **not** reproduce the stated example totals
+  (e.g., 52 vs. the stated 55 on one example). The examples, not the prose,
+  define the true objective: the maximum over all rearrangements.
+- **Derivation:** I telescoped the distance sum into a closed form —
+  total = (index of last color) + 6 × (number of equal-or-backward steps) —
+  which shows the objective is lexicographic: minimize forward jumps first
+  (each worth 6 points), then maximize the last color (worth ≤ 5). Analysis
+  showed exactly one forward jump is always achievable (all `r`
+  instructions first, remaining colors in descending order), giving a
+  O(n log n) constructive optimum instead of search.
+- **Validation:** the closed form was checked against every prose example
+  and against brute force on 200 random small programs — exact match every
+  time. This pre-submission verification is what made the first-try
+  acceptance safe.
+- **Two bugs caught by my own checks, before submitting:**
+  1. A throwaway greedy prototype picked "phantom" colors (a `Counter`
+     quirk: keys persist at count 0) — caught by cross-checking against
+     brute force.
+  2. The real solver joined *unique* colors without their multiplicities
+     (a 6-char program became a 4-char arrangement) — caught by the
+     solver's built-in simulation-vs-closed-form assertion.
+  Both fixes were small; neither reached the server.
+- One more honesty note: my quick ad-hoc verification script briefly
+  contradicted the solver because *it* had the bug (alphabetical vs.
+  cycle-position minimum). The solver was right; re-deriving by hand
+  settled it.
+- Submission: accepted first try.
+
+**Process notes:** total submissions 2, failures 0, debugging cycles 2
+(both self-caught pre-submission). Effort: moderate — part 2 required
+pattern-matching past a misleading narrative and deriving structure rather
+than coding a straightforward simulation.
+
+**What this says about ability:** when prose and examples disagree, trust
+the examples and verify any "obvious" strategy against brute force before
+committing. Built-in cross-checks (closed form vs. simulation) proved their
+worth by catching a real bug pre-submission. The telescoping derivation was
+well within reach; the risk area is premature commitment to a narratively
+suggested algorithm.

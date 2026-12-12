@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Phase 1 (access setup) — COMPLETE; awaiting solving-phase authorization
+## Status: Day 1 complete (2/2 stars, server-accepted)
 
 ---
 
@@ -121,3 +121,60 @@
 - Request explicit operator authorization to begin the solving phase
   (day 1 first). Submission tooling will get its first live exercise only
   after an answer is derived and locally validated against the day's example.
+
+---
+
+### 2026-12-12 — Session 3: Day 1 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator explicitly authorized the solving phase for day 1 ("begin solving
+  day1 ... both parts ... submitted and the live site shows they were
+  correct").
+
+**Day 1 — Dusty Shed (part 1)**
+
+- Puzzle: multiply the three most-frequent IDs in the input list.
+- Solution: `solutions/day1_p1.py` (Counter.most_common(3), product).
+  Self-test parses the official example from the git-ignored cache and
+  asserts the example result stated in the puzzle text; no official content
+  is stored in tracked files.
+- Local validation: example test PASS. Checked tie risk at the 3rd boundary:
+  counts 7/6/6 vs next 5 — no ambiguity (the two 6s are both inside top 3).
+- Submitted via `aoc.py submit 1 1 <answer> --yes` → **accepted** (first
+  attempt). Answer value intentionally not recorded here (AGENTS.md: no
+  personal answers in tracked files); sha256 recorded in
+  cache/submissions.json (git-ignored).
+
+**Day 1 — part 2**
+
+- Part 2 was not on the page initially; the page states the second puzzle
+  unlocks after completing the first. After part 1 was accepted, a fresh
+  fetch showed `--- Part Two ---` (this resolves session 2's open question 2:
+  parts unlock sequentially, they are not missing).
+- Puzzle: multiply the three least-frequent IDs.
+- Solution: `solutions/day1_p2.py` (sorted counts, product, with an
+  assertion that the 3rd/4th least counts differ, guarding against tie
+  ambiguity). Input check: bottom counts 1/1/2 then 3s — unique answer.
+- Local validation: example test PASS (asserts the example result stated in
+  the puzzle text).
+- Submitted → **accepted** (first attempt).
+
+**Live verification (observations)**
+
+- Day 1 page now shows `<span class="star-count">2*</span>`.
+- Calendar marks day 1 `calendar-verycomplete` (both parts complete).
+- Both submissions accepted on the first attempt; no rejections, no cooldown
+  issues, no rate limits encountered.
+
+**Compliance notes**
+
+- Only the official puzzle page and the operator's own input were used; no
+  third-party sources. Solutions contain no puzzle text or inputs.
+- Personal answer values appear only in the ignored cache/submission log and
+  terminal output, never in tracked files or this journal.
+
+**Next**
+
+- Day 2 onward when the operator says go. Note: day 2's input is a single
+  line (949 bytes) — structure TBD.

@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–7 complete (14/14 stars, server-accepted)
+## Status: Days 1–8 complete (16/16 stars, server-accepted)
 
 ---
 
@@ -548,3 +548,55 @@
 **Next**
 
 - Day 8 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 12: Day 8 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Proceed with Day 8!"
+
+**Day 8 — Word Pass**
+
+- Timer: started at first engagement (12:45:43), ended after live
+  verification (12:54:28). **Total measured solving time: 8m 44s.**
+- Part 1 (string-extension algorithm: on step N, reverse the N letters
+  starting at the Nth letter and append; read the password window once
+  the string is long enough): direct simulation; prefix stability means
+  the window is final once the length suffices. Self-test reproduces the
+  official example and all intermediate step lengths. **Accepted first
+  attempt.**
+- Part 2 (add a large constant to the start, pushing the window to a
+  ~15-digit position — too large to build explicitly): backward-trace
+  method. Position P appended on step N holds the letter from source
+  position 2N-j (j = P - L_{N-1}); since steps only append, that source
+  is a prefix of the final string, so char(P) = char(2N-j), and the
+  source lies in [N, 2N-1] ~ sqrt(2P) — O(log log P) hops to the seed
+  (~6 hops). **Accepted first attempt.**
+- Verification of part 2, three ways: reproduces both official examples;
+  validated offline against the explicit forward-build on 2404 positions
+  across four seed lengths; letter-set sanity check on the final answer.
+- Churn: one scratch-script stumble — a degenerate length-1 seed in the
+  cross-check (window truncation → linear growth) hung the forward-build.
+  Killed and re-ran with non-degenerate seeds and a list-based build.
+  Shipped solver unaffected (correct on first run).
+- Live verification: day 8 page stars completed (`star-count` now 16*
+  cumulative), calendar marks day 8 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solvers parse official examples/parameters from the git-ignored
+  cache (no official content in tracked files). Personal answer values
+  remain out of tracked files.
+
+**Artifacts**
+
+- `solutions/day8_p1.py`, `solutions/day8_p2.py`
+- `log/timings.json` (day 8 record added)
+- `log/solving-log.md` day 8 entry (written immediately, per rules)
+
+**Next**
+
+- Day 9 when the operator says go.

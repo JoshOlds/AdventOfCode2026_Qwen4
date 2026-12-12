@@ -443,3 +443,60 @@ checkable case and to inspect intermediate state when a result looks
 off — and to be suspicious when a "verification" seems to confirm a
 result that other evidence contradicts. Trust the minimal reproducible
 example over the plausible-looking big one.
+
+---
+
+## Day 8 — Word Pass (2026-12-12) — 2/2 stars
+
+**Total time: 8m 44s** (measured).
+
+**Overall: a clean day — two first-try acceptances, zero wrong
+submissions, and no solver bugs. Part 2 needed a real algorithmic
+insight because the answer's position is astronomically out of reach.**
+
+**Part 1** — A string-extension algorithm: on step N, take the N letters
+starting at the Nth letter (1-indexed) of the current string, reverse
+them, and append to the end; repeat until the string is long enough to
+contain the password window, then read it off.
+
+- The reduction was immediate. Because every step only APPENDS, the
+  existing prefix never changes, so once the string is long enough the
+  window is final. Growth is quadratic (after k steps the length is
+  seed + k(k+1)/2), so only a few dozen steps are needed even for a
+  large start value.
+- Self-test reproduces the official example exactly, and every
+  intermediate step length matches the example's diagram.
+- Submission: accepted first try.
+
+**Part 2** — Add a large constant (pushing the password window out to a
+position with about fifteen digits) to the start value, so the string
+cannot be built explicitly.
+
+- Key insight: every appended letter can be traced BACK to its source.
+  On step N — which appends positions L_{N-1}+1 .. L_N, where L_k is
+  the length after k steps — position L_{N-1}+j holds the letter from
+  source position 2N-j. Since steps only append, that source is a prefix
+  of the final string, so char(P) = char(2N-j). The source position
+  lands in [N, 2N-1] ~ sqrt(2P), so each hop shrinks the position from
+  P to about sqrt(2P): the trace reaches the seed in O(log log P) hops
+  (about six hops for a position with fifteen digits).
+- Verification, three ways: the tracer reproduces BOTH official examples
+  exactly (the part-1 window and the offset part-2 window); it was also
+  validated offline against the explicit forward-build on 2404 positions
+  across four seed lengths; and the final password passes a letter-set
+  sanity check (it can only use the seed's letters).
+- Submission: accepted first try.
+
+**Process notes:** total submissions 2, failures 0, solver bugs 0. One
+scratch-script stumble: my first cross-check included a degenerate
+length-1 seed, where window truncation makes the string grow only
+linearly, so the forward-build to a fixed position limit hung (quadratic
+string concatenation). Killed it and re-ran with non-degenerate seeds and
+a list-based build. The shipped solver was unaffected.
+
+**What this says about ability:** the algorithmic insight — recognizing
+that an intractable forward process can be inverted into a cheap backward
+trace — remains a strength, and the backward-trace identity was verified
+thoroughly before submitting. The recurring theme held: the place errors
+live is scratch/verification code (today a degenerate test case, not
+logic); the durable solver was correct on its first run.

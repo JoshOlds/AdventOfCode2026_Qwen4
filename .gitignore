@@ -1,0 +1,26 @@
+# Merge into the repository's .gitignore before starting.
+# Private AoC materials: keep all raw downloads here.
+/private/
+/inputs/
+/puzzles/
+/cache/
+/.cache/
+/logs/
+/transcripts/
+# Secrets and session data
+.env
+.env.*
+!.env.example
+*.cookie
+*.cookies
+*.token
+session.txt
+token.txt
+credentials.json
+# Generated environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/

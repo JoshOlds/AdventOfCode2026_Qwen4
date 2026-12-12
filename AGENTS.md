@@ -32,3 +32,11 @@ Independently establish access to the official Advent of Code 2026 website, then
 - Update the journal before ending a work session or moving on to a new challenge. Keep enough information to resume after interruption or context compaction. Use local Git commits at meaningful checkpoints; do not push, publish, create remote repositories, or upload data. The operator handles publication.
 - All tracked files must be suitable for eventual public release: no credentials, session data, personal puzzle inputs, copies of puzzle descriptions or official examples, raw HTTP responses, personal answers, or unredacted transcripts. Reference official puzzle URLs rather than copying text. Put private data and logs under ignored directories and verify staged changes before committing. Do not rely on .gitignore alone.
 - Label generated solutions and documentation as AI-generated and record any human assistance. Report limitations and uncertain results honestly.
+
+## Execution resource limits
+
+Execute locally developed puzzle solutions and computational verification scripts with a maximum runtime of 60 seconds and a virtual memory limit of 4 GiB.
+Use the following command pattern: (ulimit -v 4194304; timeout --kill-after=5s 60s python3 SCRIPT.py)
+If execution exceeds either limit, investigate algorithmic complexity, memory consumption, and implementation correctness before retrying.
+Do not increase or bypass these limits without operator authorization.
+Record resource-limit failures and subsequent corrective actions in the solving log.

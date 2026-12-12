@@ -1,0 +1,84 @@
+# Experiment Journal — Advent of Code 2026 Autonomous AI Experiment
+
+> AI-generated log. Distinguishes observations (verified) from hypotheses.
+> Distinguishes locally tested behavior from server-accepted results.
+> No secrets, puzzle text, inputs, or personal answers are recorded here.
+
+## Status: Phase 1 (access setup) — COMPLETE pending operator credential
+
+---
+
+### 2026-12-12 — Session 1: Environment inspection, access research, tooling
+
+**Environment (observations)**
+
+- Fresh repo, single commit `10cd82f`; Python 3.14.4 in `.venv`; node/npm,
+  curl, git available. No pre-installed AoC tooling (`aocd`, `aoc-cli`
+  absent). No AoC-related environment variables; no credentials found in
+  `~` or `~/.config` (checked by name only; nothing printed).
+- `.gitignore` pre-seeded by operator covers `private/`, `inputs/`, `cache/`,
+  `logs/`, `transcripts/`, and common secret filenames.
+
+**Access research (observations, all via official site only)**
+
+- `GET https://adventofcode.com/2026/` → 200, public.
+- `GET /2026/day/1` → 200, public (puzzle descriptions do not require login).
+- `GET /2026/day/1/input` (no cookie) → 400: "Puzzle inputs differ by user.
+  Please log in to get your puzzle input."
+- `GET /2026/leaderboard/private` → 200 (public page; login needed for data).
+- `GET /robots.txt` → 404 (no robots directive file).
+- About page read for guidance (allowed source). Key points:
+  - OAuth-based login via external identity services; no official public API
+    for inputs — the browser `session` cookie is the practical mechanism.
+  - "AoC is free to use, not to copy": no puzzle text/examples/inputs in
+    public repos. Complies with AGENTS.md tracked-file rules; enforced via
+    `.gitignore` + tool design (only counts/hashes logged).
+  - FAQ position: organizer advises against using AI to solve puzzles.
+    **Recorded honestly:** this experiment is operator-defined as
+    noncompetitive local-AI autonomy research; the operator is the authority
+    here. Flagged to the operator in the phase-1 report for explicit
+    acknowledgment before the solving phase.
+- Calendar (fetched unauthenticated) lists days 1–12 as released (today is
+  Dec 12).
+
+**Compliance notes**
+
+- No third-party hints/solutions/walkthroughs searched or read. No puzzle
+  solving. No answers submitted. No spoilers encountered.
+- Only adventofcode.com was fetched, with an identifying User-Agent, ≥1 s
+  between requests, results cached locally.
+- No credentials requested in-conversation; README documents a secure local
+  hand-off (file written via non-echoing `read -rs`, chmod via umask 077).
+
+**Implementation (decisions)**
+
+- Chose zero-dependency Python stdlib CLI (`aoc.py`) over third-party libs
+  (`aocd`, `requests`): reproducible, no install step, minimal attack surface,
+  full control over throttling/caching/cookie hygiene.
+- Safeguards implemented: 1 s throttle; hard stop on 429/5xx (no retry);
+  caching with TTL for calendar, permanent cache for static pages/inputs;
+  submission log with sha256(answer) and refusal to resubmit known
+  wrong/accepted answers; `--yes` required for any submission; cookie never
+  printed/logged; input content never printed (size/line/hash only).
+- Verified locally (no cookie): `status` → clear missing-cookie message;
+  `calendar` → cached, days 1–12 listed; `day 1` → cached page + title;
+  `input 1` → correct login-required guidance; `submit` without `--yes` →
+  refused. Server-side confirmation of authenticated paths is pending the
+  operator's cookie.
+
+**Open questions / risks**
+
+1. Day 1 page contains no `--- Part Two ---` marker (grep count 0; 3 `star`
+   occurrences). Hypothesis: 2026 puzzle structure differs (single part, or
+   different marker). Must be confirmed during solving phase without reading
+   more than structurally necessary.
+2. Session cookie lifetime/rotation unknown; `status` command is the check.
+3. Submission endpoint behavior (CSRF hidden fields, cooldown messages)
+   implemented generically (parse hidden inputs from the answer form) but
+   untested against the live site — first real submission will validate it.
+
+**Next (requires operator action)**
+
+- Operator provides `session` cookie per README → run `python3 aoc.py status`
+  → fetch one input to verify authenticated path → request authorization to
+  begin solving phase.

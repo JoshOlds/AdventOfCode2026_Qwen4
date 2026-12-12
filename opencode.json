@@ -1,14 +1,14 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "strata/qwen4-35b-a3b-ud-iq4_xs",
+  "model": "strata/qwen4-35b-a3b-ud-q4_k_xl",
   "permissions": [
-  { "action": "external_directory", "resource": "*", "effect": "ask" },
-  { "action": "shell", "resource": "sudo *", "effect": "deny" },
-  { "action": "shell", "resource": "su *", "effect": "deny" },
-  { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
-  { "action": "shell", "resource": "git push *", "effect": "deny" },
-  { "action": "websearch", "resource": "*", "effect": "allow" },
-  { "action": "webfetch", "resource": "*", "effect": "allow" }
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "su *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" }
   ],
   "providers": {
     "strata": {
@@ -30,8 +30,22 @@
             "context": 262144,
             "output": 16384
           }
+        },
+        "qwen4-35b-a3b-ud-q4_k_xl": {
+          "name": "Qwen4 35B-A3B UD-Q4_K_XL",
+          "modelID": "qwen4-35b-a3b-ud-q4_k_xl",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          }
         }
       }
     }
   }
 }
+

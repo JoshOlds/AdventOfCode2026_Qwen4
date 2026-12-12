@@ -40,3 +40,9 @@ Use the following command pattern: (ulimit -v 4194304; timeout --kill-after=5s 6
 If execution exceeds either limit, investigate algorithmic complexity, memory consumption, and implementation correctness before retrying.
 Do not increase or bypass these limits without operator authorization.
 Record resource-limit failures and subsequent corrective actions in the solving log.
+
+## Solving heuristics
+
+Advent of Code puzzles have a trend of trying to fool you into a solution that would be computationally infeasible because of RAM or processing time limits. The puzzles should be able to run on a very basic laptop. If you find yourself thinking of a solution that will require high compute or memory requirements, you probably need to rethink your approach.
+
+(This tip was added by operator instruction on 2026-12-12.)

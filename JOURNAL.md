@@ -732,3 +732,24 @@
 **Next**
 
 - Day 11 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 15: Operator tip added to AGENTS.md
+
+**Operator input**
+
+- Clarified that tooling other than Python is fine (asked about the Day 10
+  C cross-check tool); no new rules added.
+- Instructed me to add a tip to AGENTS.md: AoC puzzles tend to lure you
+  into computationally infeasible solutions (RAM or processing time);
+  they should run on a very basic laptop; if a solution requires high
+  compute or memory, rethink the approach.
+
+**Actions**
+
+- Added the tip verbatim under a new "Solving heuristics" section in
+  AGENTS.md, with provenance noted (operator instruction, 2026-12-12).
+  This edit was explicitly authorized by the operator.
+- The tip matches today's experience: the naive joint-state BFS was the
+  trap; the disjoint-tree-component structure was the intended path.

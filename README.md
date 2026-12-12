@@ -116,6 +116,6 @@ logs/, transcripts/  # git-ignored: any future logs/transcripts
   could change or be revoked.
 - Answer submission is implemented but **not exercised** until the operator
   authorizes the solving phase.
-- The 2026 puzzle pages did not show the usual `--- Part Two ---` marker on
-  day 1 during setup probing; the part structure for 2026 needs confirmation
-  during the solving phase (see JOURNAL.md open questions).
+- The 2026 day 1 page showed a single star slot and no `--- Part Two ---`
+  section during setup probing; the per-day part structure should be
+  confirmed as puzzles are fetched (see JOURNAL.md).

@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Phase 1 (access setup) — COMPLETE pending operator credential
+## Status: Phase 1 (access setup) — COMPLETE; awaiting solving-phase authorization
 
 ---
 
@@ -82,3 +82,42 @@
 - Operator provides `session` cookie per README → run `python3 aoc.py status`
   → fetch one input to verify authenticated path → request authorization to
   begin solving phase.
+
+---
+
+### 2026-12-12 — Session 2: Authenticated access verified
+
+**Operator input**
+
+- Operator provided the `session` cookie via the documented local file
+  mechanism (`private/session.txt`, mode 600). Cookie value never appeared in
+  conversation, logs, or Git.
+- Operator acknowledged the site's AI guidance and framed the experiment:
+  agentic-workflow research, noncompetitive, account participates only in a
+  private friends leaderboard, no same-day racing. This is recorded as the
+  operator's authorization context for continued work.
+
+**Observations (all verified against the live site)**
+
+- `aoc.py status` → authenticated OK (logout link present; cookie 128 chars,
+  value not shown).
+- `aoc.py input 1` → 7932 bytes / 1983 lines, sha256:9715d18b313c (cached,
+  not committed). Content never printed.
+- `aoc.py input 2` → 949 bytes / 1 line, sha256:d4b3ade2c980 (cached).
+- Calendar (authenticated refresh): days 1–12 released; **no stars recorded**
+  — consistent with zero submissions ever made.
+- Open question 1 resolved: day 1 page ("Dusty Shed") contains no
+  `--- Part Two ---` section and shows a single star slot; the only "part"
+  strings are story prose. Conclusion: 2026 day 1 currently has one part
+  (hypothesis: later days/parts may differ; confirm per-day when solving).
+
+**Compliance notes**
+
+- Still no puzzle solving, no answer submissions, no third-party sources.
+- One authenticated fetch per input, throttled, cached.
+
+**Next**
+
+- Request explicit operator authorization to begin the solving phase
+  (day 1 first). Submission tooling will get its first live exercise only
+  after an answer is derived and locally validated against the day's example.

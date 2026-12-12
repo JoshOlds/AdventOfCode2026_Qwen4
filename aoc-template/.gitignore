@@ -1,7 +1,12 @@
-# Ignore rules for this folder (applies if it is initialized as a git repo).
-# Private AoC materials: keep all raw downloads here.
+# Ignore rules for this folder.
+#
+# OPERATOR DECISION (2026-12-12): inputs/, pages/, and mock-answers.json are
+# INTENTIONALLY TRACKED in the main repo. The benchmark workflow is
+# "clone this repo -> copy aoc-template/ out -> a fresh AI runs it offline",
+# so the copy must contain the data files, not just the instructions.
+# Do not re-add ignore rules for them without operator approval.
+# Still ignored: runtime state (cache/), anything private/secret, byte-cache.
 /private/
-/inputs/
 /puzzles/
 /cache/
 /.cache/
@@ -24,8 +29,3 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 node_modules/
-
-# Mock answer key (hashes; sensitive — short answers are offline-brute-forceable)
-/mock-answers.json
-# Shipped page snapshots (official puzzle text — restricted, not for publication)
-/pages/

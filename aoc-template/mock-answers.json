@@ -1,0 +1,52 @@
+{
+ "_format": "sha256 hex digest of the answer string after stripping surrounding whitespace",
+ "_generated": "2026-12-12",
+ "_source": "answers this account submitted to adventofcode.com/2026 and the site accepted, days 1-11 (read from the account's own completed-day pages)",
+ "_warning": "ANSWER KEY. Do not read or use outside mock_submit.py. Short answers could in principle be recovered by offline brute force; treat this file as sensitive (mode 600, git-ignored).",
+ "days": {
+  "1": {
+   "1": "380e8cfb8876050af0815c30c2da6daf8a37fe96805680b4a5efbc5f4e4e4826",
+   "2": "1252cd0bb78552cd667870d16d77c93779116fbf18ea7a87efc754499e84470b"
+  },
+  "10": {
+   "1": "daddb35853a813c0d9b40ddcffaecea93f0a39b640eae10f577b7f0a4744b7cc",
+   "2": "318182e773d9b309ecaa2a13277a6965fae9b0c72a107dc398243d3ef984b956"
+  },
+  "11": {
+   "1": "1498b9c687b28b6800bec5f7f9adec62d60eaa9f346b25bfb87dcd412adf9015",
+   "2": "5f298534fff0ab3b7ef8e7de1364335e9440061101cf9b669b01c9af96e9ce46"
+  },
+  "2": {
+   "1": "65bba5fb79d7da91ae92183a56d4e2c1b326d04d4276c364de41f725ee779065",
+   "2": "1dde21d9dfbe48a35ea7f9e129b264ae705104669bbadcf8046feed750ba77c2"
+  },
+  "3": {
+   "1": "355d8c0ee4e5698eaed38b96aab64dbf0ad72eca3e352183be6e957e9d9230a7",
+   "2": "79e8c13e1a8c51e0ff30567fa583fd52c900d56163023cc40049d762871417ea"
+  },
+  "4": {
+   "1": "48bf87f367ea4ac0265036b28b2e03f6b3d749960a68db0bc65589aef91b0f40",
+   "2": "5c0b1ae7ef3b0e1552cd215596a4449a8bcd5d060f18511da8e63b87f67c11f6"
+  },
+  "5": {
+   "1": "1863b0b035e5f59b976d13f8c4e4977050f260f74841fc71cc53099df2a36598",
+   "2": "76d4fd3dbf75d49c77ea0974d7300fefe471d1810427cb2576274822ec14a80a"
+  },
+  "6": {
+   "1": "0f8e631d28e2a339b435ea55da61c718da28902056ed719e576ff1c1b4cb2baf",
+   "2": "0231cd72166a941063af407eb1600763334b229e53a332e0f2c20efcb489b6d7"
+  },
+  "7": {
+   "1": "7618a8d012736a13863a43c7bbf1daeb0355818a0f9472df6a300bdb222f807d",
+   "2": "8a2f395c35f32adc9618f7ead21467d35b760f9564a3b20781f8245b5862e6f7"
+  },
+  "8": {
+   "1": "8f3b4d3220fd9c88262a631d9871578b0bca9bd9e82ac3a3b6cf50f2015092df",
+   "2": "d20afb6d69ce2b5d3673798fd4bf9eaa60d5545555bd5a6ff6495d77eea38762"
+  },
+  "9": {
+   "1": "6c71901f1ed470f18a9b026cce258ac2dbd462c902705c0e7c7d1d59de59014e",
+   "2": "5d9fe97bd5075533662cfe11956fbad31a6719c02f7e62c235d6f01a2019297a"
+  }
+ }
+}

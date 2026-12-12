@@ -139,3 +139,61 @@ committing. Built-in cross-checks (closed form vs. simulation) proved their
 worth by catching a real bug pre-submission. The telescoping derivation was
 well within reach; the risk area is premature commitment to a narratively
 suggested algorithm.
+
+---
+
+## Day 3 — Foggy Forest (2026-12-12) — 2/2 stars
+
+**Total time: 6m 34s** (first measured day; start at first engagement,
+end at live verification that both answers were accepted).
+
+**Overall: both parts straightforward once the counting rule was pinned
+down. Two first-try acceptances, zero wrong submissions.**
+
+**Part 1** — Count grid-aligned squares whose four corners are all trees
+(any side length, overlaps allowed).
+
+- Understanding: immediate from the examples; I verified my rule against
+  all ten official example maps (parsed from the local cache) before
+  writing the solver — every stated total reproduced exactly.
+- One example map contained literal emphasis markup wrapping two of its
+  characters inside the code block; stripping the tags recovered the
+  intended grid (confirmed by the stated total then matching).
+- Code: O(R²·C) bitmask method (for each row pair, AND the tree-column
+  masks and count side-length matches via shift-and-popcount). Example
+  tests 10/10 PASS; a naive reference implementation agreed on every
+  example. An independent set-based reimplementation confirmed the input
+  answer before submission.
+- Submission: accepted first try.
+
+**Part 2** — Same count, but squares may be rotated.
+
+- Key idea: every square is determined by one of its edges. Enumerate
+  unordered pairs of trees, build both candidate squares on either side
+  of the line through each pair (a 90-degree rotation keeps corners at
+  integer coordinates), check the other two corners, divide by 4 (each
+  square is found once per edge).
+- Verification was the strong point here: all eight official examples
+  passed, including the dense full-grid example whose stated total
+  exercises every rotation and size. A completely different formulation
+  (enumerating pairs as diagonals instead of edges) was developed and
+  cross-checked on 300 random grids — exact agreement — and reproduced
+  the input answer. A subset consistency check also confirmed the part-1
+  axis-aligned count is contained in the part-2 total.
+- Churn note: my first throwaway diagonal cross-check script had a bug
+  (missing integer halving of one corner's coordinates) and briefly
+  disagreed with the edge method; debugging against a brute-force
+  4-subset check showed the solver was right and the scratch script was
+  wrong. The solver itself had no bugs on this day.
+- Submissions: accepted first try.
+
+**Process notes:** total submissions 2, failures 0, debugging cycles 1
+(scratch-script only, pre-submission). Effort: low-to-moderate; the
+rotation insight is small once you think in terms of edges rather than
+searching.
+
+**What this says about ability:** grid-counting puzzles with rich worked
+examples are a strength — the examples pin the rule down completely, and
+brute-force/alternative-formulation cross-checks make first-try
+submission safe. The one slip (a buggy scratch verifier) reinforces the
+standing lesson: verify the verifier before trusting a disagreement.

@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–2 complete (4/4 stars, server-accepted)
+## Status: Days 1–3 complete (6/6 stars, server-accepted)
 
 ---
 
@@ -296,3 +296,55 @@
 
 - Day 3 with timing: `timer start` at first engagement, `timer end` after
   live verification, duration quoted in the log entry.
+
+---
+
+### 2026-12-12 — Session 7: Day 3 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Proceed with day 3."
+
+**Day 3 — Foggy Forest**
+
+- Timer: started at first engagement (10:46:24), ended after live
+  verification (10:52:59). **Total measured solving time: 6m 34s** — the
+  first day measured under the session-6 method; `log/timings.json` now
+  exists with this record.
+- Part 1 (count grid-aligned squares with all four corners on trees):
+  verified my counting rule against all ten official example maps parsed
+  from the cache before coding; bitmask solver (row-pair AND + shift
+  popcount), example tests 10/10 PASS, independent set-based
+  reimplementation confirmed the input answer. **Accepted first attempt.**
+- Part 2 (squares at any rotation): edge-pair enumeration — for each
+  unordered tree pair, build both candidate squares on either side of the
+  line, check corners, divide by 4. All eight official examples passed
+  (including the dense full-grid example exercising every rotation); a
+  completely different diagonal-enumeration formulation was cross-checked
+  on 300 random grids and reproduced the input answer. **Accepted first
+  attempt.**
+- Churn: one bug, in a throwaway diagonal cross-check script (missing
+  integer halving); brute-force 4-subset check proved the solver right.
+  Solver itself had no bugs.
+- Live verification: day 3 page stars completed (`star-count` now 6*
+  cumulative), calendar marks day 3 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solvers parse example grids from the git-ignored cache (no
+  official content in tracked files; only small stated totals asserted as
+  test constants). Personal answer values remain out of tracked files.
+- One ordering slip in `log/solving-log.md`: the day 3 entry was first
+  inserted before the day 1/2 entries; caught and fixed to chronological
+  order before committing.
+
+**Artifacts**
+
+- `solutions/day3_p1.py`, `solutions/day3_p2.py`
+- `log/timings.json` (first record: day 3, 6m 34s)
+- `log/solving-log.md` day 3 entry (written immediately, per rules)
+
+**Next**
+
+- Day 4 when the operator says go.

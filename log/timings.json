@@ -1,0 +1,15 @@
+{
+  "3": {
+    "start": {
+      "epoch": 1797097584.978,
+      "iso": "2026-12-12T10:46:24-0700",
+      "note": "manual"
+    },
+    "end": {
+      "epoch": 1797097979.9,
+      "iso": "2026-12-12T10:52:59-0700",
+      "note": "live verification confirmed"
+    },
+    "elapsed_seconds": 394.9
+  }
+}

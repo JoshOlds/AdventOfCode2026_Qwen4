@@ -178,3 +178,34 @@
 
 - Day 2 onward when the operator says go. Note: day 2's input is a single
   line (949 bytes) — structure TBD.
+
+---
+
+### 2026-12-12 — Session 4: Operator adds per-day solving log
+
+**Operator instruction**
+
+- Operator requested a single long-running markdown journal of the AI's
+  per-day solving experience (effort, difficulties, failed submissions, code
+  churn, ability assessment), in a log directory, readable on GitHub after
+  push — and explicitly instructed me to update AGENTS.md with this task.
+
+**Actions**
+
+- Created `log/solving-log.md` (tracked, public-facing) with ground rules:
+  process only — no puzzle text, examples, inputs, or answer values.
+  Directory is `log/` (singular) because `.gitignore` excludes `/logs/`
+  (plural) for privacy.
+- Added the task to AGENTS.md under "Documentation and persistence", with
+  provenance noted (operator instruction, 2026-12-12). This is the only
+  modification to AGENTS.md and was explicitly authorized by the operator;
+  it adds a documentation duty, it does not weaken any guardrail.
+- Wrote the Day 1 entry retroactively-but-faithfully from this session's
+  record (Day 1 was completed earlier today, session 3).
+- Updated README layout section.
+
+**Note**
+
+- Day 1 entry was written after the fact relative to the new rule (the rule
+  did not exist when Day 1 was solved); future entries will be written
+  immediately after each day, per the new instruction.

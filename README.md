@@ -99,9 +99,10 @@ A `.venv` exists but is not required.
 
 ```
 aoc.py            # the CLI (tracked; contains no secrets or puzzle content)
-AGENTS.md         # experiment rules (do not modify)
+AGENTS.md         # experiment rules (operator-maintained)
 INITIAL_PROMPT.md # original operator prompt (do not modify)
 JOURNAL.md        # persistent experiment log (tracked)
+log/solving-log.md # per-day AI ability journal (tracked; public-facing)
 README.md         # this file
 .gitignore        # keeps private/ inputs/ cache/ logs/ transcripts/ out of Git
 private/          # git-ignored: session.txt (cookie)

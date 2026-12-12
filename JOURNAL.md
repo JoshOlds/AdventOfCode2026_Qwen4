@@ -1049,3 +1049,61 @@
 
 - No network access, no live submissions. Answers used in the simulation
   were extracted in-process and never printed.
+
+---
+
+### 2026-12-12 — Session 21: AGENTS.md publication-rule amendment; docs sync
+
+**Authorization**
+
+- Operator amended the main AGENTS.md tracked-file rule: it now reads
+  "All tracked files must be suitable for eventual public release: no
+  credentials or session data." Puzzle pages, inputs, and solutions may be
+  tracked. The solving-log-specific rule (no puzzle text / examples /
+  inputs / answer values in log entries) is unchanged.
+- Operator task: ensure no other docs conflict with the amendment, and
+  ensure `aoc-template/AGENTS.md` accurately guides a future model
+  (operator explicitly authorized editing that file).
+
+**Doc updates (all synced to the amended rule)**
+
+- `README.md`: the site-guidance bullet no longer claims puzzle content
+  "must not be committed (enforced via .gitignore)" — it now quotes the
+  site guidance as fact and records the operator's decision to track
+  copies for the template; repository layout lists TEMPLATE.md, tools/,
+  solutions/, and aoc-template/ with the tracked-vs-ignored split spelled
+  out; Limitations refreshed (submissions exercised: 22 stars, 0
+  rejections; mock-key brute-force caveat replaces two stale items).
+- `TEMPLATE.md`: "Publishability boundary" → "Content rules" section
+  rewritten; version-control NOTE updated (tracking now rule-compliant);
+  tree annotations de-"restricted"; decision log records the amendment.
+- `aoc-template/AGENTS.md`: header wording; autonomy bullet ("leak
+  credentials or session data" replaces "restricted content");
+  Documentation and persistence rewritten — hard rule: no credentials/
+  session data; package content read-only; solving log stays clean;
+  JOURNAL/solutions no longer carry a no-puzzle-content rule. Full-file
+  accuracy pass: commands, verdicts (RIGHT/ALREADY/WRONG/UNKNOWN/LOCKED),
+  gating, and playbook match tested behavior.
+- `aoc-template/README.md`: safety summary + pages/ row synced.
+- `tools/build_offline_template.py`: `_KEY_META` warning no longer claims
+  the key is git-ignored (matches mock-answers.json metadata).
+- `aoc.py` (live tool): docstring bullet scoped accurately ("this tool
+  never commits fetched material; the template is a deliberate separate
+  exception"). Comment-only change; `timer show` re-verified.
+
+**Verified consistent, intentionally unchanged**
+
+- `log/solving-log.md` + `aoc-template/log/solving-log.md` ground rules
+  (they mirror the surviving AGENTS.md solving-log rule).
+- Historical JOURNAL.md entries and dated solving-log day entries
+  (point-in-time records; not rewritten).
+- `INITIAL_PROMPT.md` (protected; scanned — contains no conflicting
+  rule language, only the original objective statement).
+- Main `aoc.py` runtime messages about its own git-ignored caches
+  (still accurate); template `.gitignore` (cache/ + secrets stay
+  ignored).
+
+**Compliance notes**
+
+- Doc/metadata changes only — no behavior changes. No network, no
+  submissions.

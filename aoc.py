@@ -10,7 +10,9 @@ Design rules (see AGENTS.md / JOURNAL.md):
   * Session cookie is read from private/session.txt (git-ignored, chmod 600).
     It is never printed, logged, or written anywhere else.
   * All remote material is cached under cache/ and inputs/ (both git-ignored).
-    Puzzle text and inputs are never committed.
+    This tool never commits fetched material; the operator-tracked offline
+    template under aoc-template/ is a deliberate, separate exception
+    (see TEMPLATE.md).
   * Requests to adventofcode.com are throttled (min interval, default 1.0s)
     and never retried on 429/5xx; the tool stops and reports instead.
   * A User-Agent identifying the automation is sent on every request.

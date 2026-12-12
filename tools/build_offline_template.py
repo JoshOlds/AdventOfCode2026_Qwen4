@@ -63,7 +63,7 @@ _KEY_META = {
     "_format": "sha256 hex digest of the answer string after stripping surrounding whitespace",
     "_generated": "2026-12-12",
     "_source": "answers this account submitted to adventofcode.com/2026 and the site accepted (read from the account's own completed-day pages)",
-    "_warning": "ANSWER KEY. Do not read or use outside mock_submit.py. Short answers could in principle be recovered by offline brute force; treat this file as sensitive (mode 600, git-ignored).",
+    "_warning": "ANSWER KEY. Do not read or use outside mock_submit.py. Short answers could in principle be recovered by offline brute force; treat this file as sensitive (tracked in the operator's repo by explicit decision 2026-12-12; never read directly, never copy its contents into generated files).",
 }
 
 

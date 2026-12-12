@@ -27,9 +27,13 @@ local AI autonomy, tool use, and instruction following — not a leaderboard run
   `session` cookie obtained after an interactive human login.
 - `robots.txt` returns 404 (no crawler directive file).
 - Site guidance from the [About page](https://adventofcode.com/2026/about):
-  - *"Advent of Code is free to use, not to copy"* — puzzle text, examples,
-    and inputs must **not** be committed to this repository (enforced via
-    `.gitignore` and tool design).
+  - *"Advent of Code is free to use, not to copy"* — the site's own
+    guidance asks that puzzle text, examples, and inputs not be
+    redistributed. The operator has decided (2026-12-12, recorded in
+    JOURNAL.md and TEMPLATE.md) that this repository MAY track copies for
+    the offline benchmark template (`aoc-template/`); the live tool's own
+    caches (`cache/`, root `inputs/`) remain git-ignored. The site's
+    guidance is quoted here as fact, not hidden.
   - The FAQ states the organizer's view that AI should not be used to solve
     puzzles. The operator of this experiment has nonetheless defined it as a
     noncompetitive local-AI autonomy experiment (see AGENTS.md); this tension
@@ -104,26 +108,34 @@ A `.venv` exists but is not required.
 ## Repository layout
 
 ```
-aoc.py            # the CLI (tracked; contains no secrets or puzzle content)
+aoc.py            # the live CLI (tracked; contains no secrets or puzzle content)
 AGENTS.md         # experiment rules (operator-maintained)
 INITIAL_PROMPT.md # original operator prompt (do not modify)
 JOURNAL.md        # persistent experiment log (tracked)
-log/solving-log.md # per-day AI ability journal (tracked; public-facing)
-log/timings.json  # machine-readable per-day solving durations (tracked)
+TEMPLATE.md       # offline benchmark template: intent, runbook, decisions
 README.md         # this file
-.gitignore        # keeps private/ inputs/ cache/ logs/ transcripts/ out of Git
+.gitignore        # keeps private/ cache/ logs/ transcripts/ and root inputs/ out of Git
+log/solving-log.md # per-day AI ability journal (tracked; public-facing entries only)
+log/timings.json  # machine-readable per-day solving durations (tracked)
 private/          # git-ignored: session.txt (cookie)
 cache/            # git-ignored: fetched pages, submission log, throttle state
-inputs/           # git-ignored: personalized puzzle inputs
+inputs/           # git-ignored: personalized puzzle inputs (root-level, for the live tool)
 logs/, transcripts/  # git-ignored: any future logs/transcripts
+tools/            # operator-side scripts (offline-template build + smoke test)
+solutions/        # per-day solvers (tracked; AI-generated)
+aoc-template/     # offline benchmark template — fully TRACKED by operator
+                  # decision (its own .gitignore ignores only runtime cache/
+                  # and secrets); see TEMPLATE.md
 ```
 
 ## Limitations
 
 - No official API: access depends on the `session` cookie mechanism, which
   could change or be revoked.
-- Answer submission is implemented but **not exercised** until the operator
-  authorizes the solving phase.
-- The 2026 day 1 page showed a single star slot and no `--- Part Two ---`
-  section during setup probing; the per-day part structure should be
-  confirmed as puzzles are fetched (see JOURNAL.md).
+- Live answer submission has been exercised (days 1–11: 22 stars accepted,
+  0 rejections — see JOURNAL.md). The offline benchmark template
+  (`aoc-template/`) never submits live; it validates against a local mock
+  server.
+- The mock answer key stores SHA-256 hashes; short answers (3–5 chars) are
+  in principle recoverable by offline brute force (recorded in
+  TEMPLATE.md's decision log).

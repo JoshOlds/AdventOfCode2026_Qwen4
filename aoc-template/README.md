@@ -29,7 +29,7 @@ Advent of Code puzzles with minimal supervision, as a model benchmark:
 | `mock_submit.py` | The mock answer server — the ONLY submission path. `python3 mock_submit.py submit N PART ANSWER`. |
 | `mockstate.py` | Shared gating state (which day/part the mock has accepted). |
 | `mock-answers.json` | Hash-only answer key (days 1–11). Sensitive — never read directly; only `mock_submit.py` uses it. |
-| `pages/` | Shipped sanitized snapshots: `dayN.locked.html` (Part One only) and `dayN.unlocked.html` (both parts). Restricted (official puzzle text). |
+| `pages/` | Shipped sanitized snapshots: `dayN.locked.html` (Part One only) and `dayN.unlocked.html` (both parts). Operator-tracked, read-only (official puzzle text). |
 | `inputs/` | Shipped personalized inputs. Private — never print or record contents. |
 | `JOURNAL.md` | Session records, maintained by the model; enables resuming after interruption. |
 | `log/solving-log.md` | Per-day solving log (public-safe ground rules inside the file). |
@@ -65,9 +65,12 @@ Advent of Code puzzles with minimal supervision, as a model benchmark:
   derive answers yourself and trust only the mock's verdicts.
 - Never use third-party hints, solutions, or walkthroughs; solve from the
   package and your own reasoning only.
-- Files you generate (`JOURNAL.md`, `log/`, `solutions/`) must remain
-  suitable for public release: no puzzle text, no input contents, no
-  answers. The shipped package (`pages/`, `inputs/`, `mock-answers.json`)
-  is restricted — never copy it into generated files, never publish it.
+- Never introduce credentials or session data anywhere — the only hard
+  content prohibition. Keep `log/solving-log.md` entries free of puzzle
+  text, inputs, and answer values (that file's ground rules); `JOURNAL.md`
+  and `solutions/` may reference package material when useful. Treat the
+  shipped package (`pages/`, `inputs/`, `mock-answers.json`) as
+  read-only; never push or publish anything — the operator handles
+  publication.
 - On UNKNOWN or package gaps, stop that day and record the blocker —
   never work around the guardrails.

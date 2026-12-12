@@ -36,10 +36,10 @@ aoc-template/
 ├── mock_submit.py         mock answer server (sole submission path)
 ├── mockstate.py           shared gating state module
 ├── mock-answers.json      hash-only answer key (SHA-256; days 1–11) [tracked]
-├── pages/                 shipped sanitized snapshots [tracked; restricted]
+├── pages/                 shipped sanitized snapshots [tracked]
 │   ├── dayN.locked.html      Part One only (live-site "before acceptance" view)
 │   └── dayN.unlocked.html    both parts (served after Part One acceptance)
-├── inputs/dayN.txt        personalized inputs [tracked; private]
+├── inputs/dayN.txt        personalized inputs [tracked]
 ├── JOURNAL.md             model's session records
 ├── log/solving-log.md     per-day solving log (public-safe ground rules)
 ├── solutions/             model-written solvers
@@ -66,15 +66,16 @@ How the pieces interact:
    the `<p class="day-success">` banner, and any answer form. Build-time
    assertions fail loudly if any answer line, banner, form, or plaintext
    answer value survives into a snapshot.
-4. **Publishability boundary (as amended 2026-12-12).** Per explicit
-   operator instruction, `aoc-template/` is fully tracked — this repo as a
-   whole is therefore NOT publishable as-is (official puzzle text,
-   personalized inputs, and a hash-only key whose short answers are
-   offline-brute-forceable). What still holds: files the working model
-   GENERATES inside the template (`JOURNAL.md`, `log/`, `solutions/`) must
-   not copy puzzle text, input contents, or answers into them; the session
-   cookie remains excluded (the package is offline and needs no
-   credentials); `cache/` stays ignored runtime state.
+4. **Content rules (as amended by the operator, 2026-12-12).** AGENTS.md
+   now restricts tracked files to: no credentials, no session data.
+   Puzzle pages, inputs, and solutions may be tracked — `aoc-template/`
+   is fully tracked accordingly. What still holds: the session cookie is
+   excluded (the offline package needs no credentials, and session data
+   remains prohibited); `cache/` stays ignored runtime state;
+   `log/solving-log.md` entries stay free of puzzle text/inputs/answers
+   (per the AGENTS.md solving-log rule and that file's own ground rules);
+   the working model never reads `mock-answers.json` directly (template
+   AGENTS.md, Research integrity).
 
 ## Current state (as of 2026-12-12)
 
@@ -101,9 +102,12 @@ How the pieces interact:
   operator will never run the template in place. Consequence: benchmark
   runs inside the repo show model-written `solutions/`, `JOURNAL.md`, and
   `log/` files as repo changes — committing them afterwards is the
-  natural way to record model performance. NOTE: this tracking overrides
-  the main AGENTS.md publication rule for `aoc-template/` under explicit
-  operator authorization (see decision log).
+  natural way to record model performance. NOTE: when this tracking was
+  added (commit `e005484`) it overrode the then-current AGENTS.md
+  publication rule; the operator amended that rule the same day (tracked
+  files: no credentials or session data — puzzle pages, inputs, and
+  solutions may be tracked), so the tracking is now fully
+  rule-compliant (see decision log).
 - Template `aoc.py`/`mock_submit.py` smoke-tested end-to-end (gating,
   verdicts, state reset, cwd independence) on 2026-12-12; leak sweep clean.
 
@@ -169,6 +173,14 @@ before trusting the output.
 
 ## Decision log
 
+- 2026-12-12 (operator): amended the main AGENTS.md tracked-file rule to
+  "no credentials or session data" — puzzle pages, inputs, and solutions
+  may be tracked. This supersedes the publication-rule tension noted in
+  the `e005484` entry below; the tracking is now rule-compliant. Docs
+  synced the same day (README.md, TEMPLATE.md, both template docs,
+  build-tool metadata, live-tool docstring). The solving-log-specific
+  rule (no puzzle text/examples/inputs/answers in log entries) is
+  unchanged and still applies.
 - 2026-12-12 (operator): track ALL files the offline package needs
   (`inputs/`, `pages/`, `mock-answers.json`, `solutions/.gitkeep`) — the
   benchmark workflow is clone → copy out → a fresh AI runs it, and the

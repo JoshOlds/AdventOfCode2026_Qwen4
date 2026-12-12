@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–3 complete (6/6 stars, server-accepted)
+## Status: Days 1–4 complete (8/8 stars, server-accepted)
 
 ---
 
@@ -348,3 +348,50 @@
 **Next**
 
 - Day 4 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 8: Day 4 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Proceed with Day 4!"
+
+**Day 4 — Perilous Pier**
+
+- Timer: started at first engagement (11:16:03), ended after live
+  verification (11:19:26). **Total measured solving time: 3m 23s.**
+- Part 1 (shortest repeated instruction sequence per barcode): reduced to
+  "smallest k such that all legible colors within every residue class mod k
+  agree"; verified against all six official examples (stated total 16
+  reproduced) before coding. Solver constructs the instruction sequence and
+  simulates the printer to prove sufficiency. **Accepted first attempt.**
+- Part 2 (whole document is one ~20k-char barcode): same feasibility rule;
+  scan with early exit. The answer has exact period structure — agreement
+  rate 1.000 at the answer's shift vs ~1/6 at all other shifts tested
+  (barcode generated from a repeated pattern with ~2/3 of chars replaced by
+  '?'). Minimality proven exhaustively (explicit conflict witness for every
+  smaller k) plus full simulation over all legible positions. **Accepted
+  first attempt.**
+- Churn: one bug in a throwaway cross-check script (inverted same/different
+  color pair logic); solver itself had zero bugs. Second consecutive day
+  with a buggy scratch verifier.
+- Live verification: day 4 page stars completed (`star-count` now 8*
+  cumulative), calendar marks day 4 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solvers parse official examples from the git-ignored cache (no
+  official content in tracked files). Personal answer values remain out of
+  tracked files.
+
+**Artifacts**
+
+- `solutions/day4_p1.py`, `solutions/day4_p2.py`
+- `log/timings.json` (day 4 record added)
+- `log/solving-log.md` day 4 entry (written immediately, per rules)
+
+**Next**
+
+- Day 5 when the operator says go.

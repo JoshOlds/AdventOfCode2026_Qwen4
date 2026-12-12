@@ -1,0 +1,31 @@
+# Ignore rules for this folder (applies if it is initialized as a git repo).
+# Private AoC materials: keep all raw downloads here.
+/private/
+/inputs/
+/puzzles/
+/cache/
+/.cache/
+/logs/
+/transcripts/
+# Secrets and session data
+.env
+.env.*
+!.env.example
+*.cookie
+*.cookies
+*.token
+session.txt
+token.txt
+credentials.json
+# Generated environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Mock answer key (hashes; sensitive — short answers are offline-brute-forceable)
+/mock-answers.json
+# Shipped page snapshots (official puzzle text — restricted, not for publication)
+/pages/

@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–6 complete (12/12 stars, server-accepted)
+## Status: Days 1–7 complete (14/14 stars, server-accepted)
 
 ---
 
@@ -492,3 +492,59 @@
 **Next**
 
 - Day 7 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 11: Day 7 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Proceed with Day 7."
+
+**Day 7 — Lava Flows**
+
+- Timer: started at first engagement (12:18:48), ended after live
+  verification (12:35:22). **Total measured solving time: 16m 34s** —
+  longest day so far, dominated by one debugging episode.
+- Part 1 (SHOVEL coordinates from point/offset/midpoint instructions amid
+  unrelated ones): memoized chain-walk resolving only SHOVEL's dependency
+  chain. Self-test reproduces the official example. **Accepted first
+  attempt.**
+- Part 2 (coordinates of location X): X's defining instruction references
+  two operands never defined as subjects, which appear as bases/operands
+  elsewhere — a web of simultaneous linear equations that chain-walk (even
+  bidirectional) cannot resolve. Solved the full system exactly with
+  rational Gauss-Jordan (x/y decouple); X readable as a pivot column whose
+  row has no free-variable coefficients. **Accepted first attempt.**
+- **Bug (the bulk of the time):** first Gauss-Jordan kept each right-hand
+  side in a scalar local and updated it via `v -= ...`, which in Python
+  rebinds the local without writing back to the matrix — every rhs stayed
+  at its original value and the "solution" was garbage. Stubborn because
+  the wrong answer looked plausible and an early verification checked the
+  wrong invariant. Resolved by shrinking to a 3-variable hand-checkable
+  system and printing the matrix after each elimination step (the rhs
+  never changed); fixed by writing back to the matrix cell in place.
+- Verification of final answer: linear solver reproduces the official
+  example's SHOVEL; substitution satisfies every equation; determinacy
+  proven (forcing X to a wrong value makes the system inconsistent);
+  independent cross-check that the system reproduces the server-accepted
+  part-1 SHOVEL and that X lies within the anchors' coordinate range.
+- Live verification: day 7 page stars completed (`star-count` now 14*
+  cumulative), calendar marks day 7 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solvers parse official examples from the git-ignored cache (no
+  official content in tracked files). Personal answer values remain out of
+  tracked files.
+
+**Artifacts**
+
+- `solutions/day7_p1.py`, `solutions/day7_p2.py`
+- `log/timings.json` (day 7 record added)
+- `log/solving-log.md` day 7 entry (written immediately, per rules)
+
+**Next**
+
+- Day 8 when the operator says go.

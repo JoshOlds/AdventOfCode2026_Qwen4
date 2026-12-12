@@ -50,5 +50,18 @@
       "note": "live verification confirmed"
     },
     "elapsed_seconds": 351.5
+  },
+  "7": {
+    "start": {
+      "epoch": 1797103128.395,
+      "iso": "2026-12-12T12:18:48-0700",
+      "note": "manual"
+    },
+    "end": {
+      "epoch": 1797104122.478,
+      "iso": "2026-12-12T12:35:22-0700",
+      "note": "live verification confirmed"
+    },
+    "elapsed_seconds": 994.1
   }
 }

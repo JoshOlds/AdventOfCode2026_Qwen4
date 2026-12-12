@@ -378,3 +378,68 @@ full-adjacency check and the exact-rational placement solve leave little
 room for silent error. The recurring pattern held once more: the durable
 solver is reliable; the bug appeared in a throwaway scratch script and
 was caught by testing against the official example before submission.
+
+---
+
+## Day 7 — Lava Flows (2026-12-12) — 2/2 stars
+
+**Total time: 16m 34s** (measured; the longest day so far by a wide
+margin — almost all of it was one debugging episode described below).
+
+**Overall: two first-try acceptances, zero wrong submissions, but the
+hardest part-2 of the week and a genuinely instructive bug.**
+
+**Part 1** — Resolve the SHOVEL's coordinates from location instructions
+of three forms (fixed point / offset-from / exact midpoint), amid many
+unrelated instructions including references to never-defined locations.
+
+- Straightforward: memoized recursive resolution walking only the SHOVEL's
+  dependency chain, so unrelated/unresolvable instructions are ignored.
+  Duplicate definitions asserted consistent; midpoints asserted exact.
+  Self-test reproduces the official example's stated answer.
+- Submission: accepted first try.
+
+**Part 2** — Find the coordinates of the location named X. X's only
+instruction references two operands that are never defined as a subject
+anywhere, but those operands appear as bases/operands elsewhere. So the
+instructions form a web of SIMULTANEOUS linear equations that the
+part-1 style chain-walk (even extended to use equations in both
+directions) cannot unravel — single-equation propagation reached a fixed
+point leaving X's whole cluster undetermined.
+
+- The fix was to stop propagating and start solving: every instruction is
+  a linear equation over coordinates (fixed / offset / midpoint), the x
+  and y coordinates decouple, and the whole system was solved exactly
+  with rational Gauss-Jordan. X is readable when its column is a pivot
+  whose row carries no free-variable coefficients.
+- **The bug (most of the elapsed time):** my first Gauss-Jordan stored the
+  right-hand side in a scalar local and updated it with `v -= ...`, which
+  in Python rebinds the local and never writes back into the matrix — so
+  every rhs silently stayed at its original value and the "solution" was
+  garbage. Two things made it stubborn: (a) the wrong answer looked
+  plausible at first glance, and (b) my initial verification checked the
+  wrong invariant and even appeared to half-confirm it. The breakthrough
+  was shrinking to a 3-variable system with a hand-computable answer and
+  printing the matrix after each elimination step — the debug trace showed
+  the rhs values literally never changing. One-line fix (write back to the
+  matrix cell in place); after that every equation was satisfied exactly.
+- Final verification, all passing: (1) the same linear solver reproduces
+  the official example's stated SHOVEL; (2) substitution — the computed
+  solution satisfies EVERY equation of the system; (3) determinacy —
+  forcing X to a wrong value makes the system inconsistent, proving X is
+  unique rather than one of many; plus independent cross-checks that the
+  system reproduces the server-accepted part-1 SHOVEL and that X lands
+  inside the range spanned by the given fixed anchors.
+- Submission: accepted first try.
+
+**Process notes:** total submissions 2, failures 0, but part 2 required a
+long pre-submission debugging cycle. Effort: high for part 2.
+
+**What this says about ability:** simultaneous-equation reasoning and
+exact linear algebra are within reach, but only with disciplined
+debugging. The scalar-rebinding trap is a classic Python pitfall; the
+durable lesson is to validate any numeric routine on a small, hand-
+checkable case and to inspect intermediate state when a result looks
+off — and to be suspicious when a "verification" seems to confirm a
+result that other evidence contradicts. Trust the minimal reproducible
+example over the plausible-looking big one.

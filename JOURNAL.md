@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–4 complete (8/8 stars, server-accepted)
+## Status: Days 1–5 complete (10/10 stars, server-accepted)
 
 ---
 
@@ -395,3 +395,51 @@
 **Next**
 
 - Day 5 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 9: Day 5 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Proceed with Day 5!"
+
+**Day 5 — Rhythmic Factory**
+
+- Timer: started at first engagement (11:32:23), ended after live
+  verification (11:34:09). **Total measured solving time: 1m 46s** —
+  fastest day so far.
+- Part 1 (sum of distinct values reachable in ≤3 microwave button presses):
+  depth-3 BFS; semantics traps (0-replacement on append, backspace on
+  single digit, leading zeros from digit replacement) checked against the
+  prose's worked examples first. Self-test reproduces the stated example
+  total; independent sequence enumeration + edge-case checks confirmed.
+  **Accepted first attempt.**
+- Part 2 (any number of presses, four-digit screen cap — over-cap presses
+  do nothing): deterministic functions on a finite state space (0..9999) →
+  closure of {0} under the buttons, a state BFS. Noted the octal button can
+  itself exceed the cap. Self-test reproduces the part-2 example total;
+  independent fixed-point iteration + cap boundary checks confirmed.
+  **Accepted first attempt.**
+- Churn: one failed assertion — caused by a wrong hand-computed test
+  constant (octal conversion), not by the solver or the cross-check logic.
+  Corrected and passed.
+- Live verification: day 5 page stars completed (`star-count` now 10*
+  cumulative), calendar marks day 5 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solvers parse official examples from the git-ignored cache (no
+  official content in tracked files). Personal answer values remain out of
+  tracked files.
+
+**Artifacts**
+
+- `solutions/day5_p1.py`, `solutions/day5_p2.py`
+- `log/timings.json` (day 5 record added)
+- `log/solving-log.md` day 5 entry (written immediately, per rules)
+
+**Next**
+
+- Day 6 when the operator says go.

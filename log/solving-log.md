@@ -256,3 +256,60 @@ are squarely in the strength zone: once the residue-class criterion was
 identified, both parts were first-try. The recurring pattern is now clear
 (two days running): the solver is reliable, but quick ad-hoc verifiers are
 error-prone — disagreement should trigger checking the verifier first.
+
+---
+
+## Day 5 — Rhythmic Factory (2026-12-12) — 2/2 stars
+
+**Total time: 1m 46s** (measured; fastest day so far).
+
+**Overall: two first-try acceptances, zero wrong submissions, near-zero
+code. The easiest day yet — a small state-space search with generous
+worked examples.**
+
+**Part 1** — Sum every distinct value reachable from 0 with at most three
+button presses on a "fancy microwave" (append/multiply/divide/digit-replace/
+octal-convert/backspace buttons, with a few stated edge semantics).
+
+- Understanding: immediate. The depth-3 search space is tiny (≤ 9³
+  sequences), so the whole puzzle is a breadth-first frontier walk.
+- The stated semantics have small traps (a displayed 0 is *replaced* by an
+  appended digit, not prefixed; backspace on a single digit yields 0;
+  digit-replacement can create leading zeros, dropped by integer parsing).
+  I checked each against the prose's own worked examples before coding.
+- Verification: solver's self-test parses the official example buttons and
+  reproduces the stated total exactly; an independent explicit enumeration
+  of all button sequences produced the identical reachable set; edge-case
+  spot checks all matched the prose.
+- Submission: accepted first try.
+
+**Part 2** — Same microwave, ANY number of presses, but the screen caps
+at four digits: a press that would exceed four digits does nothing.
+
+- Key observation: button presses are deterministic functions on a finite
+  state space (0..9999), so "any number of presses" is just the closure
+  of {0} under the button functions — a state BFS, not a sequence search.
+  Terminates after at most 10000 states.
+- One non-obvious interaction: the octal button can itself exceed the cap
+  (octal of a large four-digit value needs five digits), so it too can
+  "do nothing". Verified against the prose's own cap example.
+- Verification: self-test reproduces the part-2 example total exactly; an
+  independent fixed-point-iteration method produced the identical set; cap
+  boundary checks passed.
+- Churn note: one of my edge-case checks initially failed — because I had
+  written a wrong expected constant in the check (mental arithmetic for an
+  octal conversion). The solver was right; corrected the check and it
+  passed. First day where neither the solver nor the cross-check logic had
+  a bug — the slip was a hand-computed test constant.
+- Submission: accepted first try.
+
+**Process notes:** total submissions 2, failures 0, debugging cycles 0
+(the one failed assertion was a wrong hand-computed constant, fixed
+immediately). Effort: low.
+
+**What this says about ability:** small-state-space simulation puzzles with
+rich worked examples remain a strength — the examples fully pin the
+semantics, and closure-under-a-finite-state-space made part 2 trivial. The
+standing lesson evolves: verifiers can be wrong in three ways (buggy logic,
+as days 3–4, or wrong hand-computed constants, as here) — always re-derive
+any failing check from the prose before touching the solver.

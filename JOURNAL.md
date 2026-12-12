@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–9 complete (18/18 stars, server-accepted)
+## Status: Days 1–10 complete (20/20 stars, server-accepted)
 
 ---
 
@@ -654,3 +654,81 @@
 **Next**
 
 - Day 10 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 14: Day 10 solved and submitted (operator-authorized)
+
+**Authorization and mid-session intervention**
+
+- Operator: "Proceed with Day 10." (Day 10 part 1 was solved and accepted
+  earlier in the day's work; this session completed part 2.)
+- **Operator intervention:** while part 2 was still an open algorithmic
+  problem, the first prototype (joint-state BFS over robot configurations
+  with tuple keys) ran away on the real input — minutes of wall clock and
+  large RAM use. The operator killed it and added an execution resource
+  limit to AGENTS.md (60 s runtime, 4 GiB virtual memory, mandated
+  ulimit/timeout wrapper, no raising the limits without authorization,
+  failures and corrections recorded in the solving log). All subsequent
+  work complied.
+
+**Day 10 — Icy Expanse**
+
+- Timer: started at first engagement (13:16:44), ended after live
+  verification (13:55:25). **Total measured solving time: 38m 41s.**
+- Part 1 (fewest instructions to move every robot to its own shelter;
+  one instruction moves one robot one step; no shared tiles): verified
+  from the official examples that scheduling never raises the cost above
+  the plain assignment sum, reducing each region to min-cost perfect
+  matching (per-robot BFS distances + subset DP). Cross-checked with a
+  second matching formulation and two BFS implementations (all pairwise
+  distances agreed). **Accepted first attempt.**
+- Part 2 (broadcast mode: one instruction drives every robot; blocked
+  moves leave robots put): the rescue came from structure, not compute —
+  every robot sits in its own connected component (a tree with exactly
+  one shelter), so robots can never interact and the joint space factors
+  into independent per-robot automata. Forward orbits grow ~2x per level
+  on the worst region and backward orbits ~60x, so brute force and
+  meet-in-the-middle were both dead ends. Working algorithm: admissible
+  heuristic (max over robots of in-component distance to their shelter)
+  with an iterative upper-bound ladder; a completed pruned run proves no
+  shorter word exists, so the first UB reaching the goal is optimal.
+  **Accepted first attempt.**
+- Verification: a scratch C BFS tool (open-addressing hash set,
+  level-synchronous, parent table for word extraction, memory cap and
+  time guard — kept in /tmp, not committed) reproduced all three official
+  examples and every region's answer independently of the Python
+  solvers; the hard region's optimal word was replayed against the raw
+  grid by separate Python code (all robots on shelters); the shipped
+  stdlib-only solver reproduces everything end to end, passing its
+  example self-test. Three implementations agree on every region.
+- Resource-limit incident and correction (recorded in the solving log per
+  the new AGENTS.md rule): tuple-state joint BFS → compact mixed-radix
+  integer encoding → disjoint-tree-component factoring → capped C
+  cross-check tool → every run under the mandated wrapper. The shipped
+  solver now finishes the whole day in ~12 s.
+- Churn: one garbled C draft discarded before testing; the first working
+  C tool had a sentinel bug in word reconstruction, caught immediately by
+  the example self-test. Shipped solvers correct on first run (the
+  recurring pattern held — bugs live in scratch code).
+- Live verification: day 10 page stars completed (`star-count` now 20*
+  cumulative), calendar marks day 10 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 today (40 total, 0 rejected, no resubmissions). No
+  third-party sources; no spoilers encountered. Solvers parse official
+  examples from the git-ignored cache (no official content in tracked
+  files). Personal answer values remain out of tracked files.
+- AGENTS.md carries the operator's own uncommitted edit (the resource
+  limit section); left for the operator to commit.
+
+**Artifacts**
+
+- `solutions/day10_p1.py`, `solutions/day10_p2.py`
+- `log/timings.json` (day 10 record: 38m 41s)
+- `log/solving-log.md` day 10 entry (written immediately, per rules)
+
+**Next**
+
+- Day 11 when the operator says go.

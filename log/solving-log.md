@@ -559,3 +559,69 @@ insufficient and reaching for propagation + search with a strong
 structural pruning rule (premature-loop closure) worked well. The
 uniqueness check was worth the effort: it rules out the one failure
 mode where a correct-looking solution would still be the wrong answer.
+
+## Day 10 — Icy Expanse (2026-12-12) — 2/2 stars
+
+**Total time: 38m 41s** (measured).
+
+**Overall: two first-try acceptances; part 2 needed the day's biggest
+algorithmic pivot — and a resource-limit incident that changed how the
+rest of the day was run.**
+
+**Part 1** — Move every robot to its own shelter; one instruction moves
+one robot one step; no two robots may share a tile. Verified against
+the official examples that the stated minima equal the plain
+minimum-cost assignment sums (interference never forces extra moves),
+so each region reduces to a min-cost perfect matching: per-robot BFS
+distances to every shelter plus a subset DP. Cross-checked with a
+second matching formulation and two independent BFS implementations
+(all pairwise distances agreed). Example self-test parsed from the
+cached page. Accepted first try.
+
+**Part 2** — Broadcast mode: one instruction drives every robot of a
+region (a blocked move leaves a robot put). The first prototype was a
+joint-state BFS over robot configurations with tuple state keys — see
+the incident record below. The structural insight that rescued the day:
+in the real input every robot sits in its own connected component of
+open tiles, each component a tree holding exactly one shelter, so
+robots can never interact (not even share a tile) and the joint space
+factors into independent per-robot automata. The region answer is the
+shortest instruction word driving all automata home. Forward orbits
+grow ~2x per level on the worst region (brute force infeasible);
+backward orbits explode ~60x per level (meet-in-the-middle dead end).
+Working solution: an admissible heuristic (max over robots of the
+in-component distance to their shelter — each instruction changes one
+robot's distance by at most 1) combined with iterative upper-bound
+pruning; a completed pruned run proves no shorter word exists, so the
+first upper bound that reaches the goal is optimal. A small C BFS tool
+(open-addressing hash set, level-synchronous, parent table for word
+extraction, memory cap + time guard) served as an independent
+cross-check: it reproduced every official example, every other region,
+and the hard region's optimal word, which was then replayed against
+the raw grid by separate Python code. The shipped Python solver
+(stdlib only, same algorithm) reproduces everything end to end; three
+independent implementations agree on every region. Accepted first try.
+
+**Resource-limit incident and correction** — the first part-2 prototype
+(tuple-keyed joint BFS) ran for minutes consuming large amounts of RAM
+on the real input before the operator killed it and added the 60s /
+4 GiB execution rule to AGENTS.md. Corrective actions, all applied for
+the remainder of the day: compact mixed-radix integer state encoding;
+exploiting the disjoint-tree-component structure instead of raw
+compute; a C cross-check tool with a hard memory cap and graceful
+abort; and every run executed under the mandated ulimit/timeout
+wrapper. The shipped solver now finishes the whole day in ~12s.
+
+**Process notes:** submissions 2, failures 0. Churn: one garbled C
+draft was discarded before testing, and the first working C tool had a
+sentinel bug in word reconstruction that the example self-test caught
+immediately. Shipped solvers were correct on first run again; every
+bug today lived in scratch/verification code, consistent with the
+pattern from previous days.
+
+**What this says about ability:** the decisive move was structural
+(disjoint components → factored state space → per-robot distance
+heuristic → pruned search that doubles as an optimality proof), not
+compute. The incident was instructive: my default "just BFS the joint
+space" instinct was a dead end, and the forced stop made me reach for
+the better algorithm earlier than I would have on my own.

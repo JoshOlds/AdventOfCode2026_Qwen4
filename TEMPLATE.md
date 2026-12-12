@@ -85,6 +85,19 @@ How the pieces interact:
 - The template's `aoc.py` is an offline-only fork; this repo's root `aoc.py`
   remains the live tool (fetch/submit/timer) used for the real experiment
   and for seeding the package.
+- **Version-control state (operator commit `3cb4cc6`, 2026-12-12):** the
+  template's instruction/tool files (AGENTS.md, README.md, aoc.py,
+  mock_submit.py, mockstate.py, JOURNAL.md, log/solving-log.md,
+  .gitignore) are TRACKED in this repo. The template's own `.gitignore`
+  still filters the restricted data (inputs/, pages/, mock-answers.json,
+  cache/) even inside the main repo, so those remain untracked on disk and
+  have never been committed (verified). Consequence: a fresh clone gets
+  instructions + tools but NOT a runnable package — regenerate the data
+  files with `tools/build_offline_template.py --days 1-11` on a machine
+  that has this repo's `cache/` (and cookie for re-fetching). Benchmark
+  runs inside the repo will show model-written `solutions/`, `JOURNAL.md`,
+  and `log/` files as repo changes — committing them afterwards is the
+  natural way to record model performance.
 - Template `aoc.py`/`mock_submit.py` smoke-tested end-to-end (gating,
   verdicts, state reset, cwd independence) on 2026-12-12; leak sweep clean.
 
@@ -139,7 +152,10 @@ to the offline package. All commands run from this repo's root.
    `aoc-template/log/timings.json` should not exist (the test removes
    both, so the folder ships clean).
 5. Update the "Current state" section of this file and add a JOURNAL.md
-   entry; commit this repo (the template folder itself stays untracked).
+   entry; commit this repo. (Since `3cb4cc6` the template's instruction/
+   tool files are tracked; its own .gitignore keeps inputs/, pages/, and
+   mock-answers.json out of version control, so data-file changes never
+   appear in `git status`.)
 
 **Extending to fully-new event years** — same pattern: the build tool's
 patterns are 2026-page-specific (`BASE`/YEAR live in the tools); adjust the

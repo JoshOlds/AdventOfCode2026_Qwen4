@@ -973,3 +973,21 @@
   add it to the package.
 - Optional: memory-profile `solutions/day9_p2.py` (pre-dates the 4 GiB
   cap; MemoryErrors on re-run).
+
+---
+
+### 2026-12-12 — Session 19: template moved into version control (operator change)
+
+- Operator commit `3cb4cc6` removed `/aoc-template/` from the main
+  .gitignore and committed the template: instruction/tool files (AGENTS.md,
+  README.md, aoc.py, mock_submit.py, mockstate.py, JOURNAL.md,
+  log/solving-log.md, .gitignore — 8 files, 939 insertions) are now
+  tracked.
+- Verified: the template's own .gitignore still filters inputs/, pages/,
+  mock-answers.json, and cache/ inside the main repo (nested .gitignore
+  semantics); `git log --all` over those paths is empty — no restricted or
+  personal content has ever been committed, and git status is clean.
+- Updated TEMPLATE.md (version-control state bullet + runbook step 5) so
+  the docs match: fresh clones get tools but not a runnable package;
+  data files are regenerable via `tools/build_offline_template.py`.
+- No code changes; no network; no submissions.

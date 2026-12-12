@@ -625,3 +625,70 @@ heuristic → pruned search that doubles as an optimality proof), not
 compute. The incident was instructive: my default "just BFS the joint
 space" instinct was a dead end, and the forced stop made me reach for
 the better algorithm earlier than I would have on my own.
+
+## Day 11 — Sprawling Warehouse (2026-12-12) — 2/2 stars
+
+**Total time: 6m 54s** (measured) — fastest two-star day so far.
+
+**Overall: two first-try acceptances; part 2 was a genuine inversion
+problem where the official example's small magnitudes nearly hid a
+systematic bug.**
+
+**Part 1** — Straight-line accumulator program (add / subtract-reflect
+instructions, each optionally guarded by an accumulator comparison),
+run once top to bottom from the stated item number. Trivial simulation;
+the only work was parsing the two instruction forms and the two guard
+forms. Example self-test parses the official program and stated result
+from the cached page. Cross-checked with a second, differently-written
+token-based interpreter. Accepted first try.
+
+**Part 2** — The same program now maps a location ID (input) to an item
+number (output); count ALL integer location IDs (unconstrained, can be
+negative) that output the target item number. This is exactly the trap
+the new AGENTS.md tip describes: the solution space is astronomically
+large, so enumeration is infeasible by design. The intended path is
+exact structure: pull back the target set through the program
+backward — additions translate the set, subtractions reflect it, guards
+intersect it with half-lines — keeping a merged union of disjoint
+integer intervals throughout (exact integer arithmetic). The final
+interval count is the answer, computed in ~0.1s. The real solution set
+turned out to be a periodic comb of ~10^5 intervals covering most of a
+range roughly 10^14 wide — real mathematical structure, not a bug.
+
+**The near-miss (verification saved it):** the first tracker version
+used hardcoded sentinel bounds sized from the official example's small
+magnitudes. The real input's constants are ~10^11 larger, the sentinels
+clipped legitimate endpoints, and the first run reported ZERO solutions
+— an implausible puzzle answer, which triggered the investigation. The
+killer check was cross-part consistency: part 1's accepted location must
+be a part-2 solution (forward-simulating it reproduces the target), and
+it did — contradicting the zero count. Fix: derive the sentinel bound
+from the program itself (target + sum of instruction magnitudes), with
+a short inductive argument that bounded endpoints never exceed it, plus
+an assertion that no final interval touches a sentinel. Also fixed: an
+unguarded-instruction branch that fell through to a merge of undefined
+variables, and an example-parsing regex tripped by HTML tag spacing
+artifacts (the self-test had been silently skipping — the warning was
+the tell).
+
+**Verification of the final count, five ways:** official example
+reproduced as an EXACT set match (every stated ID, forward-verified);
+interval disjointness/coverage invariants; exhaustive boundary-window
+scans around sampled interval edges (every integer checked on both
+sides); ~6.6M random inside samples (all map to the target) and 2000
+outside samples (none do); 200 randomized small programs where the
+interval tracker was compared against full brute-force scans
+(0 mismatches). Accepted first try.
+
+**Process notes:** submissions 2, failures 0. Both parts' solver logic
+was correct on first run; all bugs were in scratch code, the sentinel
+bound (a wrong assumption inherited from the example), and the example
+parser. The example understating input magnitude by ~10^11 is the kind
+of thing only an automated plausibility check catches.
+
+**What this says about ability:** backward set propagation through a
+piecewise-affine program was the right decomposition, and treating "the
+answer is implausible" as a hypothesis about my code rather than the
+puzzle worked. The cross-part consistency check (part 1's answer must
+satisfy part 2) was the single most valuable verification move of the
+day.

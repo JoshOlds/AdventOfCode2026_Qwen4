@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–10 complete (20/20 stars, server-accepted)
+## Status: Days 1–11 complete (22/22 stars, server-accepted)
 
 ---
 
@@ -753,3 +753,70 @@
   This edit was explicitly authorized by the operator.
 - The tip matches today's experience: the naive joint-state BFS was the
   trap; the disjoint-tree-component structure was the intended path.
+
+---
+
+### 2026-12-12 — Session 16: Day 11 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: "Proceed with day 11."
+
+**Day 11 — Sprawling Warehouse**
+
+- Timer: started at first engagement (14:04:50), ended after live
+  verification (14:11:45). **Total measured solving time: 6m 54s** —
+  fastest two-star day so far.
+- Part 1 (straight-line accumulator program, add / subtract-reflect
+  with optional comparison guards; run once from the stated item
+  number): trivial simulation; example self-test parsed from cache;
+  second independently-written interpreter agreed. **Accepted first
+  attempt.**
+- Part 2 (count ALL integer location IDs — unconstrained, possibly
+  negative — that the same program maps to the target item number):
+  the AGENTS.md "rethink high-compute solutions" tip applied directly —
+  the solution space is astronomically large, so enumeration is the
+  trap. Solved by exact backward interval propagation: the target set
+  is pulled back through the program (translations for additions,
+  reflections for subtractions, half-line intersections for guards) as
+  a merged union of disjoint integer intervals; the final count is the
+  answer, computed in ~0.1s. The solution set is a periodic comb of
+  ~10^5 intervals covering most of a ~10^14-wide range. **Accepted
+  first attempt.**
+- **Near-miss caught by verification:** the first tracker used sentinel
+  bounds sized from the example's small magnitudes; the real input's
+  constants are ~10^11 larger, sentinels clipped legitimate endpoints,
+  and the first run reported zero solutions. Cross-part consistency
+  (part 1's accepted location must be a part-2 solution — it forward-
+  simulates to the target) contradicted the zero count and pinpointed
+  the bug. Fixed with a program-derived sentinel bound (target + sum of
+  instruction magnitudes, inductive safety argument, unbounded-result
+  assertion). Also fixed: an unguarded-branch fallthrough error and an
+  example regex tripped by HTML tag spacing (self-test had been
+  silently skipping).
+- Final count verified five ways: exact set match on the official
+  example (all stated IDs forward-verified); interval invariants;
+  exhaustive boundary-window scans; ~6.6M inside / 2000 outside random
+  forward-simulation samples; 200 randomized programs diffed against
+  brute force (0 mismatches).
+- Live verification: day 11 page stars completed (`star-count` now 22*
+  cumulative), calendar marks day 11 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total (44 lifetime, 0 rejected, no resubmissions). No
+  third-party sources. Solvers parse official examples from the
+  git-ignored cache (no official content in tracked files). Personal
+  answer values remain out of tracked files.
+- All runs under the mandated resource wrapper; part 2's solver takes
+  ~0.14s total.
+
+**Artifacts**
+
+- `solutions/day11_p1.py`, `solutions/day11_p2.py`
+- `log/timings.json` (day 11 record: 6m 54s)
+- `log/solving-log.md` day 11 entry (written immediately, per rules)
+
+**Next**
+
+- Day 12 when the operator says go.

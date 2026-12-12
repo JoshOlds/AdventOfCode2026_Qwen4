@@ -313,3 +313,68 @@ semantics, and closure-under-a-finite-state-space made part 2 trivial. The
 standing lesson evolves: verifiers can be wrong in three ways (buggy logic,
 as days 3–4, or wrong hand-computed constants, as here) — always re-derive
 any failing check from the prose before touching the solver.
+
+---
+
+## Day 6 — Obscured Airfield (2026-12-12) — 2/2 stars
+
+**Total time: 5m 51s** (measured).
+
+**Overall: the first day requiring genuine geometric reasoning. Two
+first-try acceptances, zero wrong submissions; one scratch-script bug
+caught by the example test before any submission.**
+
+**Part 1** — Reconstruct a square grid of lights from undirected wire
+connections and find the middle light's ID.
+
+- Input analysis first: the light count is a perfect square, the edge
+  count matches a full grid exactly (every edge listed once), and the
+  degree distribution matches corner/edge/interior counts precisely —
+  so the graph is provably a full square-grid graph.
+- Reconstruction: walk two straight boundary lines from a corner, using a
+  common-neighbor rule to identify "straight ahead" (the straight-ahead
+  candidate shares exactly one common neighbor with the previous light;
+  perpendicular candidates share two). Rows are then grown perpendicular
+  to the first column walk.
+- Verification was the centerpiece: the solver asserts S rows of exactly
+  S lights, every light placed exactly once, and — the strong check —
+  that every light's graph neighbors equal EXACTLY its orthogonal
+  in-grid neighbors. Plus an independent graph-theoretic confirmation:
+  the answer is the unique vertex of minimum eccentricity (computed via
+  all-vertices BFS), matching the reconstructed layout.
+- Submission: accepted first try.
+
+**Part 2** — The grid is a perfect square lattice in real coordinates;
+three lights are pinned to given coordinates after an unknown
+rotation/flip; find the coordinates of a queried light.
+
+- Math: coordinates are an affine similarity of grid positions, so the
+  two pin-difference equations determine the 2×2 matrix exactly (solved
+  with exact rational arithmetic), then the translation follows. Any
+  difference between valid reconstructions is a dihedral symmetry of the
+  lattice, which the matrix absorbs — so the answer is independent of
+  reconstruction orientation and row/column convention.
+- Verification: the official example (pins plus one stated resulting
+  coordinate) reproduces exactly end-to-end; for the real input, the
+  matrix is checked conformal (orthogonal, equal-length columns), all
+  1681 coordinates come out integral, the pins reproduce exactly, every
+  wire connection is exactly one spacing apart, and the final answer is
+  identical under all eight lattice orientations.
+- Churn note: my first scratch implementation of the placement solve had
+  a matrix-inverse bug (adjugate entries swapped) — caught immediately
+  because the example test failed. Rewrote with a cleaner per-row 2×2
+  solve; the example then matched exactly. The shipped solver was correct
+  on its first run.
+- Submission: accepted first try.
+
+**Process notes:** total submissions 2, failures 0, debugging cycles 1
+(scratch-script only, pre-submission). Effort: moderate-to-high relative
+to recent days — this was the first puzzle needing real linear algebra
+and graph reconstruction rather than simulation or counting.
+
+**What this says about ability:** structural puzzles (reconstruct-then-
+locate) are handled well when paired with exhaustive verification — the
+full-adjacency check and the exact-rational placement solve leave little
+room for silent error. The recurring pattern held once more: the durable
+solver is reliable; the bug appeared in a throwaway scratch script and
+was caught by testing against the official example before submission.

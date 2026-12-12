@@ -4,7 +4,7 @@
 > Distinguishes locally tested behavior from server-accepted results.
 > No secrets, puzzle text, inputs, or personal answers are recorded here.
 
-## Status: Days 1–5 complete (10/10 stars, server-accepted)
+## Status: Days 1–6 complete (12/12 stars, server-accepted)
 
 ---
 
@@ -443,3 +443,52 @@
 **Next**
 
 - Day 6 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 10: Day 6 solved and submitted (operator-authorized)
+
+**Authorization**
+
+- Operator: approved committing the context-limit change, then "Then proceed
+  with Day 6." (context-limit commit: b28aaed)
+
+**Day 6 — Obscured Airfield**
+
+- Timer: started at first engagement (11:38:23), ended after live
+  verification (11:44:14). **Total measured solving time: 5m 51s.**
+- Part 1 (reconstruct a square light grid from undirected wire connections,
+  find the middle light): verified the graph is a full square-grid graph
+  (perfect-square light count, exact edge count, exact degree
+  distribution); reconstructed by walking boundary lines with a
+  common-neighbor "straight-ahead" rule; full verification (S×S placement,
+  every light once, exact adjacency match) plus an independent
+  unique-minimum-eccentricity confirmation. **Accepted first attempt.**
+- Part 2 (grid is a square lattice; three lights pinned to coordinates;
+  find a queried light's coordinates): solved the affine similarity
+  exactly with rational arithmetic from the pin-difference equations;
+  orientation/convention invariance argued via dihedral-lattice symmetries
+  absorbed by the matrix. Verified: official example reproduces exactly;
+  conformality, integrality, pin exactness, uniform spacing, and identical
+  answer under all eight orientations. **Accepted first attempt.**
+- Churn: one scratch-script matrix-inverse bug (adjugate swapped), caught
+  by the example test pre-submission; shipped solver correct on first run.
+- Live verification: day 6 page stars completed (`star-count` now 12*
+  cumulative), calendar marks day 6 `calendar-verycomplete`.
+
+**Compliance notes**
+
+- Submissions: 2 total, 0 rejected, no resubmissions. No third-party
+  sources. Solvers parse official examples/anchors from the git-ignored
+  cache (no official content in tracked files). Personal answer values
+  remain out of tracked files.
+
+**Artifacts**
+
+- `solutions/day6_p1.py`, `solutions/day6_p2.py`
+- `log/timings.json` (day 6 record added)
+- `log/solving-log.md` day 6 entry (written immediately, per rules)
+
+**Next**
+
+- Day 7 when the operator says go.

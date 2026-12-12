@@ -991,3 +991,61 @@
   the docs match: fresh clones get tools but not a runnable package;
   data files are regenerable via `tools/build_offline_template.py`.
 - No code changes; no network; no submissions.
+
+---
+
+### 2026-12-12 — Session 20: full package tracking for clone-and-copy benchmarks (operator instruction)
+
+**Authorization**
+
+- Operator: the benchmark workflow is "clone this repo → copy
+  `aoc-template/` out → a fresh AI executes it as a benchmark"; the
+  operator will never run the template in place. The nested .gitignore was
+  leaving `inputs/`, `pages/`, and `mock-answers.json` out of a clone, so
+  a copied folder could not run offline. Instruction: add everything
+  needed back to git (remove those ignore rules for the template folder).
+  Operator explicitly accepted the AoC-content concern.
+
+**Changes**
+
+- `aoc-template/.gitignore`: dropped `/inputs/`, `/pages/`,
+  `/mock-answers.json`; kept `/cache/`, `/private/`, secret patterns,
+  bytecode caches; added a header note that the tracking is intentional
+  (operator decision) so nobody re-ignores it later.
+- Added `solutions/.gitkeep` (git cannot track empty dirs; the playbook
+  references `solutions/`).
+- Commit `e005484`: 36 files (11 inputs, 22 snapshots, answer key,
+  .gitignore, .gitkeep). Pre-commit scan confirmed no private/, cache/,
+  session/token/cookie paths staged. The session cookie stays excluded —
+  the offline package needs no credentials.
+- Docs updated to match: TEMPLATE.md (version-control state, runbook step
+  5, publishability boundary, architecture annotations, decision log) and
+  `aoc-template/README.md` (stale "git-ignored" claims).
+
+**Governance note (honest record)**
+
+- This overrides the main AGENTS.md rule that tracked files stay suitable
+  for eventual public release ("no … personal puzzle inputs, copies of
+  puzzle descriptions or official examples … personal answers") for
+  `aoc-template/`, under explicit operator authorization. AGENTS.md itself
+  was NOT modified (its rules forbid the agent editing it); the operator
+  may amend it if they want the written rule to match reality.
+- Recorded caveat: short answers (3–5 chars, days 1–6) are
+  offline-brute-forceable from the key's hashes, so the repo now
+  effectively contains recoverable answer material plus personal inputs
+  and official puzzle text. Publishing this repo would publish all of it.
+
+**Verification — clone-and-copy simulation**
+
+- `git clone` → copy `aoc-template/` out → 43 files; `diff -r` against
+  the working template byte-identical (excluding runtime artifacts); no
+  private/ or cache/ in the copy.
+- Full offline flow ran using ONLY the copied folder: status/calendar/
+  day (locked view, answer-free) / input / mock verdicts (WRONG, UNKNOWN,
+  RIGHT) / Part Two unlock after part-1 acceptance / part-2 RIGHT /
+  timer end. Scratch dirs removed afterward.
+
+**Compliance notes**
+
+- No network access, no live submissions. Answers used in the simulation
+  were extracted in-process and never printed.

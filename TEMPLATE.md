@@ -35,11 +35,11 @@ aoc-template/
 │                          submit DISABLED; never touches the network
 ├── mock_submit.py         mock answer server (sole submission path)
 ├── mockstate.py           shared gating state module
-├── mock-answers.json      hash-only answer key (SHA-256; days 1–11) [600]
-├── pages/                 shipped sanitized snapshots [restricted]
+├── mock-answers.json      hash-only answer key (SHA-256; days 1–11) [tracked]
+├── pages/                 shipped sanitized snapshots [tracked; restricted]
 │   ├── dayN.locked.html      Part One only (live-site "before acceptance" view)
 │   └── dayN.unlocked.html    both parts (served after Part One acceptance)
-├── inputs/dayN.txt        personalized inputs [private, mode 600]
+├── inputs/dayN.txt        personalized inputs [tracked; private]
 ├── JOURNAL.md             model's session records
 ├── log/solving-log.md     per-day solving log (public-safe ground rules)
 ├── solutions/             model-written solvers
@@ -66,11 +66,15 @@ How the pieces interact:
    the `<p class="day-success">` banner, and any answer form. Build-time
    assertions fail loudly if any answer line, banner, form, or plaintext
    answer value survives into a snapshot.
-4. **Publishability boundary.** Model-generated files (`JOURNAL.md`, `log/`,
-   `solutions/`) must stay publishable. Shipped package content (`pages/`,
-   `inputs/`, `mock-answers.json`) is restricted (official puzzle text,
-   personalized inputs, answer key) and git-ignored; the folder must never
-   be published.
+4. **Publishability boundary (as amended 2026-12-12).** Per explicit
+   operator instruction, `aoc-template/` is fully tracked — this repo as a
+   whole is therefore NOT publishable as-is (official puzzle text,
+   personalized inputs, and a hash-only key whose short answers are
+   offline-brute-forceable). What still holds: files the working model
+   GENERATES inside the template (`JOURNAL.md`, `log/`, `solutions/`) must
+   not copy puzzle text, input contents, or answers into them; the session
+   cookie remains excluded (the package is offline and needs no
+   credentials); `cache/` stays ignored runtime state.
 
 ## Current state (as of 2026-12-12)
 
@@ -85,19 +89,21 @@ How the pieces interact:
 - The template's `aoc.py` is an offline-only fork; this repo's root `aoc.py`
   remains the live tool (fetch/submit/timer) used for the real experiment
   and for seeding the package.
-- **Version-control state (operator commit `3cb4cc6`, 2026-12-12):** the
-  template's instruction/tool files (AGENTS.md, README.md, aoc.py,
-  mock_submit.py, mockstate.py, JOURNAL.md, log/solving-log.md,
-  .gitignore) are TRACKED in this repo. The template's own `.gitignore`
-  still filters the restricted data (inputs/, pages/, mock-answers.json,
-  cache/) even inside the main repo, so those remain untracked on disk and
-  have never been committed (verified). Consequence: a fresh clone gets
-  instructions + tools but NOT a runnable package — regenerate the data
-  files with `tools/build_offline_template.py --days 1-11` on a machine
-  that has this repo's `cache/` (and cookie for re-fetching). Benchmark
-  runs inside the repo will show model-written `solutions/`, `JOURNAL.md`,
-  and `log/` files as repo changes — committing them afterwards is the
-  natural way to record model performance.
+- **Version-control state (operator commits `3cb4cc6` + `e005484`,
+  2026-12-12):** the ENTIRE runnable package is tracked — instructions,
+  tools, `inputs/`, `pages/` snapshots, and `mock-answers.json` (plus
+  `solutions/.gitkeep`, since git cannot track empty dirs). Only runtime
+  state (`cache/`) and anything secret (`private/`, session patterns) stay
+  ignored. The benchmark workflow is: **clone this repo → copy
+  `aoc-template/` out → a fresh AI runs it offline**; verified 2026-12-12
+  by simulation (clone → copy → 43 files → byte-identical to the working
+  template → full offline flow works using only the copied folder). The
+  operator will never run the template in place. Consequence: benchmark
+  runs inside the repo show model-written `solutions/`, `JOURNAL.md`, and
+  `log/` files as repo changes — committing them afterwards is the
+  natural way to record model performance. NOTE: this tracking overrides
+  the main AGENTS.md publication rule for `aoc-template/` under explicit
+  operator authorization (see decision log).
 - Template `aoc.py`/`mock_submit.py` smoke-tested end-to-end (gating,
   verdicts, state reset, cwd independence) on 2026-12-12; leak sweep clean.
 
@@ -152,10 +158,9 @@ to the offline package. All commands run from this repo's root.
    `aoc-template/log/timings.json` should not exist (the test removes
    both, so the folder ships clean).
 5. Update the "Current state" section of this file and add a JOURNAL.md
-   entry; commit this repo. (Since `3cb4cc6` the template's instruction/
-   tool files are tracked; its own .gitignore keeps inputs/, pages/, and
-   mock-answers.json out of version control, so data-file changes never
-   appear in `git status`.)
+   entry; commit this repo. (Since `e005484` ALL package data files are
+   tracked, so regenerated snapshots/inputs/hashes for new days show up
+   in `git status` — commit them together with the docs update.)
 
 **Extending to fully-new event years** — same pattern: the build tool's
 patterns are 2026-page-specific (`BASE`/YEAR live in the tools); adjust the
@@ -164,6 +169,19 @@ before trusting the output.
 
 ## Decision log
 
+- 2026-12-12 (operator): track ALL files the offline package needs
+  (`inputs/`, `pages/`, `mock-answers.json`, `solutions/.gitkeep`) — the
+  benchmark workflow is clone → copy out → a fresh AI runs it, and the
+  operator will never run the template in place. This explicitly
+  overrides the main AGENTS.md rule that tracked files stay free of
+  personal inputs / puzzle text / answer material, for `aoc-template/`
+  only, under explicit operator authorization. AGENTS.md itself was NOT
+  modified (its rules forbid the agent editing it); the operator may amend
+  it if they want the written rule to match reality. Recorded caveat:
+  hashes of short answers (3–5 chars, days 1–6) are offline-brute-forceable,
+  so the repo now effectively contains recoverable answer material plus
+  personal inputs and official puzzle text — publishing the repo would
+  publish all of it.
 - 2026-12-12 (operator): drop `private/session.txt` from the template —
   fully offline, no credentials.
 - 2026-12-12 (operator): strip answer forms from snapshots (the "safe"

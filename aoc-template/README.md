@@ -28,9 +28,9 @@ Advent of Code puzzles with minimal supervision, as a model benchmark:
 | `aoc.py` | Offline CLI (Python 3.11+ stdlib, zero network): status / calendar / day / input / timer. `submit` is disabled. |
 | `mock_submit.py` | The mock answer server — the ONLY submission path. `python3 mock_submit.py submit N PART ANSWER`. |
 | `mockstate.py` | Shared gating state (which day/part the mock has accepted). |
-| `mock-answers.json` | Hash-only answer key (days 1–11). Sensitive: mode 600, git-ignored, never read directly. |
+| `mock-answers.json` | Hash-only answer key (days 1–11). Sensitive — never read directly; only `mock_submit.py` uses it. |
 | `pages/` | Shipped sanitized snapshots: `dayN.locked.html` (Part One only) and `dayN.unlocked.html` (both parts). Restricted (official puzzle text). |
-| `inputs/` | Shipped personalized inputs (mode 600). Private. |
+| `inputs/` | Shipped personalized inputs. Private — never print or record contents. |
 | `JOURNAL.md` | Session records, maintained by the model; enables resuming after interruption. |
 | `log/solving-log.md` | Per-day solving log (public-safe ground rules inside the file). |
 | `solutions/` | Where the model writes its solvers (empty initially). |

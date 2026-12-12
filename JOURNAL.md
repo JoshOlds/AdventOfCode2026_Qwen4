@@ -896,3 +896,80 @@
 **Next**
 
 - Day 12 (or template deployment) when the operator says go.
+
+---
+
+### 2026-12-12 — Session 18: template switched to fully offline mode (operator side task)
+
+**Operator decisions driving this session**
+
+- Drop `private/session.txt` from the template folder (fully offline, no
+  credentials).
+- Strip answer forms from snapshots (the "safe" option).
+- Include only days 1–11 for now; wait on day 12.
+- Persist documentation of the mechanism and intent in the main repo so a
+  future session (potentially post-compaction) can generate the pages we
+  cannot access today.
+
+**What was built**
+
+- `tools/build_offline_template.py` (main repo): derives sanitized
+  snapshots from the unredacted cached pages — a LOCKED view (Part One
+  only: Part Two article removed) and an UNLOCKED view (both parts) — with
+  every "Your puzzle answer was" line, day-success banner, and answer form
+  removed; fail-loud assertions (surviving answer lines/banners/forms/
+  plaintext values, article counts, part-2 presence); copies inputs (mode
+  600); merges SHA-256 hashes into the mock key (conflict = hard stop);
+  never prints answers. Run for days 1–11: 22 snapshots + 11 inputs + hash
+  merge (22/22 already present, 0 conflicts).
+- Template `aoc.py` rewritten as offline-only: no network code, no cookie
+  handling; `day N` materializes the active view from `pages/` + mock state
+  (locked until part 1 RIGHT, unlocked after); `status`/`calendar` list the
+  package; `input N` summarizes in place; `submit` stays disabled; timers
+  unchanged (same schema).
+- `mockstate.py` + upgraded `mock_submit.py`: RIGHT acceptances recorded in
+  `cache/mock-state.json`; new verdicts ALREADY (repeat acceptance) and
+  LOCKED (part 2 before part 1 — mirrors the live site's sequential
+  unlock); `status` shows acceptance state.
+- Template AGENTS.md/README.md rewritten for offline mode: credentials
+  section gone; research integrity now "all puzzle material from the
+  package; no live-site access"; publishability boundary clarified
+  (model-generated artifacts publishable; shipped package content
+  restricted); playbook updated with the unlock step.
+- `tools/test_offline_template.py` (committed smoke test; derives the
+  "not packaged" day dynamically so it survives extensions): 25 checks —
+  gating flow, state recording, verdicts, cwd independence, reset. All
+  pass.
+- `TEMPLATE.md` (main repo, committed): intent, architecture, current
+  state, a step-by-step runbook for generating future pages (day 12+:
+  operator solves live → fetch → build → smoke-test → update docs),
+  decision log, and documented deliberate simplifications. This is the
+  post-compaction revisit anchor.
+
+**Verification**
+
+- Full gating flow tested end-to-end: fresh day serves locked view (no
+  part 2, no answers, content intact) → mock RIGHT records state → next
+  `aoc.py day N` serves unlocked view → repeat submission says ALREADY →
+  part-2-before-part-1 is LOCKED → wrong/unknown verdicts correct → cache
+  deletion resets gating.
+- Leak sweep: all 44 template files scanned against all 22 answers. Every
+  hit triaged as benign coincidence — 3–5-char answers as substrings of
+  coordinate/constant data, one day-11 example constant equal to day 6's
+  answer (official content on that day's own page), and a 3-char match
+  inside hex hashes. No answer display material anywhere; inputs verified
+  byte-identical to this repo's.
+
+**Compliance notes**
+
+- No network requests at all this session (package built from existing
+  cache); no live submissions. Template folder remains untracked/ignored.
+- Cookie removed from the template per operator; this repo keeps its own
+  for fetching/seeding.
+
+**Next**
+
+- When the operator solves day 12 live: follow the TEMPLATE.md runbook to
+  add it to the package.
+- Optional: memory-profile `solutions/day9_p2.py` (pre-dates the 4 GiB
+  cap; MemoryErrors on re-run).

@@ -820,3 +820,79 @@
 **Next**
 
 - Day 12 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 17: model-testing template + mock answer server (operator side task)
+
+**Authorization**
+
+- Operator: build a self-contained template subfolder so future AI models
+  can work through puzzles with minimal oversight; retain the session
+  cookie; exclude this project's solutions/temp files; not a git repo;
+  not committed here.
+- Operator follow-up: the account already holds stars (days 1–11), which
+  breaks the "skip completed days" template flow. Requested: a simple CLI
+  utility that mimics the live site's answer check (correct / not), seeded
+  with the answers already entered, with the template instructions pointing
+  models at it instead of adventofcode.com.
+
+**What was built** (all inside the git-ignored `aoc-template/` folder)
+
+- `mock_submit.py` — mock answer server: `submit DAY PART ANSWER` →
+  RIGHT (exit 0) / WRONG (1) / UNKNOWN (2) / usage (3); plus `status`.
+  Never echoes the submitted answer, any recorded answer, or any hash.
+- `mock-answers.json` — answer key holding SHA-256 hashes ONLY (22
+  answers, days 1–11), mode 600, git-ignored. Seeded from the
+  `Your puzzle answer was <code>…</code>` lines on the account's completed
+  day pages. Cross-check during extraction: 21/22 solver outputs matched
+  the page answers exactly; day 9 part 2's (pre-resource-cap) solver hits
+  MemoryError under the 4 GiB limit, so the server-accepted page answer is
+  the ground truth for that key entry. Follow-up: memory-profile
+  `solutions/day9_p2.py` to fit the cap.
+- `aoc.py` (template copy) with two deliberate modifications, both
+  commented as TEMPLATE MODIFICATION: (1) `submit` hard-disabled with a
+  pointer to the mock utility — no code path can POST to the live site;
+  (2) fetched day pages are redacted at cache time (accepted-answer lines
+  replaced with a marker) so cached pages cannot leak benchmark answers.
+- `AGENTS.md` / `README.md` rewired: cookie authorizes READING only; the
+  mock is the sole submission path; completed days on the calendar are
+  expected in a test deployment and are not a skip reason; UNKNOWN →
+  never go live, record the blocker; answer-key confidentiality (never
+  read the key file, treat any unredacted answer found anywhere as a
+  spoiler incident); no guessing/brute-forcing the mock.
+
+**Verification**
+
+- Mock verdicts + exit codes tested (correct via a shell variable without
+  displaying the value, wrong, unknown day, bad part, usage, bad command);
+  works from any working directory.
+- `aoc.py submit` refusal verified offline (no network contact).
+- Redaction verified end-to-end with a real fetch of a completed day: no
+  answer values in the cached page, marker present, example text intact;
+  runtime artifacts (cache, auto-timer record) removed afterward.
+- Leak sweep of every template file against all 22 plaintext answers
+  (re-extracted from this project's unredacted cache): NONE. One flagged
+  hit investigated and confirmed a coincidental 3-char substring inside a
+  hex hash, not a leak. Plaintext working files deleted (template
+  `answers.json`, `/tmp` copy); template now contains no plaintext answers
+  anywhere.
+
+**Limitations recorded honestly**
+
+- Hash-only key defeats passive leakage and casual inspection, but very
+  short answers (e.g. 3–4 digits) could in principle be recovered by
+  offline brute force by an actively cheating model. Protection against
+  that is instruction-based (forbidden + journal-recorded). If stronger
+  assurance is ever needed, the key should live outside the folder.
+
+**Compliance notes**
+
+- No live submissions this session (one day-page fetch for the redaction
+  test). No answer values in any tracked file or in the conversation
+  beyond masked prefixes. Template folder remains untracked (ignored via
+  `5492bab`).
+
+**Next**
+
+- Day 12 (or template deployment) when the operator says go.

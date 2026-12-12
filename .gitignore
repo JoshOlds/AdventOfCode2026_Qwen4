@@ -24,3 +24,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 node_modules/
+
+# AI solving template folder (moved out by operator; never commit — contains session cookie)
+/aoc-template/

@@ -252,3 +252,47 @@
 **Next**
 
 - Day 3 when the operator says go.
+
+---
+
+### 2026-12-12 — Session 6: Per-day timing method (operator-instructed)
+
+**Operator instruction**
+
+- Operator wants total solving time per day recorded: wall-clock from first
+  beginning to think about a day's puzzle until live confirmation that the
+  submitted answers are accepted. Asked me to choose the method, document
+  it in AGENTS.md, add it to each day's log entry, and mark days 1–2
+  "not measured".
+
+**Method chosen and implemented**
+
+- `aoc.py timer start N` / `timer end N` / `timer show` subcommands;
+  records stored in tracked `log/timings.json` (durations + ISO timestamps
+  only; no secrets, no puzzle data).
+- Start triggers: explicit `timer start` when first engaging with a day,
+  plus automatic recording on the first fetch of a day's puzzle page
+  (cache miss only; `--refresh` never resets an existing start).
+- End trigger: explicit `timer end` run immediately after live star
+  verification — matching the operator's definition of the endpoint.
+- Elapsed spans sessions naturally (epoch timestamps on disk).
+- AGENTS.md updated with the task and method, provenance noted
+  (operator instruction, 2026-12-12). README updated. `log/solving-log.md`
+  ground rules updated; day 1 and day 2 entries marked "not measured" with
+  honest reasons (day 1 spanned two sessions; day 2 was single-session but
+  unrecorded).
+
+**Verification (observations)**
+
+- CLI tested end-to-end with a dummy day: start, duplicate-start refusal,
+  `--reset`, end with elapsed formatting, show, end-without-start error.
+- Auto-start logic unit-tested with a stubbed network: fires on first
+  fetch, does not fire on refresh, end records elapsed. Test artifacts
+  (timings.json, fake day page) removed afterward; `log/timings.json` does
+  not exist yet — it will be created with day 3.
+- No site requests were made for timer testing.
+
+**Next**
+
+- Day 3 with timing: `timer start` at first engagement, `timer end` after
+  live verification, duration quoted in the log entry.

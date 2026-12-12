@@ -11,10 +11,18 @@
 > - Entries are written immediately after each day is finished, from the
 >   session record — not reconstructed later.
 > - Failures and confusion are recorded, not smoothed over.
+> - Each entry includes **Total time**: wall-clock from first engaging with
+>   the day's puzzle to live verification that all answers were accepted
+>   (method: `aoc.py timer start/end`, records in `log/timings.json`).
+>   Days predating the method are marked "not measured".
 
 ---
 
 ## Day 1 — Dusty Shed (2026-12-12) — 2/2 stars
+
+**Total time: not measured** (timing method introduced after this day; the
+work spanned an earlier setup session and the solving session, so no single
+reliable measurement exists).
 
 **Overall: easy. Two first-try acceptances, zero wrong submissions, minimal
 code.**
@@ -66,6 +74,9 @@ boundaries — worth keeping as a standing check for counting puzzles.
 ---
 
 ## Day 2 — Fulminating Farmland (2026-12-12) — 2/2 stars
+
+**Total time: not measured** (timing method introduced after this day; the
+puzzle was solved within a single session, but the start was not recorded).
 
 **Overall: part 1 easy, part 2 genuinely insightful. Two first-try
 acceptances, zero wrong submissions — but part 2 took real derivation and

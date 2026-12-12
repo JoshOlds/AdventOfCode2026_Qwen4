@@ -53,8 +53,10 @@ CACHE = ROOT / "cache"
 PAGES = CACHE / "pages"
 INPUTS = ROOT / "inputs"
 PRIVATE = ROOT / "private"
+LOG = ROOT / "log"
 SESSION_FILE = PRIVATE / "session.txt"
 SUBMISSIONS = CACHE / "submissions.json"
+TIMINGS = LOG / "timings.json"
 THROTTLE_FILE = CACHE / ".last_request"
 MIN_INTERVAL = 1.0  # seconds between requests to adventofcode.com
 CALENDAR_TTL = 600  # seconds before re-fetching the calendar/home page
@@ -66,7 +68,7 @@ CALENDAR_TTL = 600  # seconds before re-fetching the calendar/home page
 
 
 def _ensure_dirs() -> None:
-    for d in (CACHE, PAGES, INPUTS, PRIVATE):
+    for d in (CACHE, PAGES, INPUTS, PRIVATE, LOG):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -220,6 +222,13 @@ def cmd_day(args) -> int:
             return 1
         path.write_text(body)
         print(f"Puzzle page cached: {path.relative_to(ROOT)} (not committed)")
+        # Auto-record the solving start on the first fetch of a day's page
+        # (proxy for "when the agent first begins thinking about the puzzle").
+        timings = _load_timings()
+        if str(args.day) not in timings:
+            rec = record_start(args.day, note="auto: first day-page fetch")
+            if rec:
+                print(f"Timer: solving start auto-recorded for day {args.day} at {rec['iso']}.")
     title = re.search(r"<title>([^<]*)</title>", body)
     print(f"Title: {html_mod.unescape(title.group(1)) if title else '(unknown)'}")
     print(f"URL:   {BASE}/day/{args.day}")
@@ -365,6 +374,107 @@ def _save_submissions(records: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
+# per-day solving timers (operator-instructed, 2026-12-12)
+# ---------------------------------------------------------------------------
+
+
+def _load_timings() -> dict:
+    try:
+        return json.loads(TIMINGS.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_timings(data: dict) -> None:
+    _ensure_dirs()
+    TIMINGS.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def _now_record(note: str) -> dict:
+    return {
+        "epoch": round(time.time(), 3),
+        "iso": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "note": note,
+    }
+
+
+def record_start(day: int, note: str = "manual", force: bool = False) -> dict | None:
+    """Record the start of work on a day. Returns the record, or None if
+    a start already exists and force is not set."""
+    data = _load_timings()
+    key = str(day)
+    entry = data.setdefault(key, {})
+    if "start" in entry and not force:
+        return None
+    entry["start"] = _now_record(note)
+    entry.pop("end", None)
+    entry.pop("elapsed_seconds", None)
+    _save_timings(data)
+    return entry["start"]
+
+
+def record_end(day: int) -> dict | None:
+    """Record the end (live verification confirmed) and the elapsed time."""
+    data = _load_timings()
+    entry = data.get(str(day))
+    if not entry or "start" not in entry:
+        return None
+    entry["end"] = _now_record("live verification confirmed")
+    entry["elapsed_seconds"] = round(entry["end"]["epoch"] - entry["start"]["epoch"], 1)
+    _save_timings(data)
+    return entry
+
+
+def format_elapsed(seconds: float) -> str:
+    seconds = int(seconds)
+    h, rem = divmod(seconds, 3600)
+    m, s = divmod(rem, 60)
+    if h:
+        return f"{h}h {m:02d}m {s:02d}s"
+    if m:
+        return f"{m}m {s:02d}s"
+    return f"{s}s"
+
+
+def cmd_timer(args) -> int:
+    _ensure_dirs()
+    data = _load_timings()
+    if args.timer_cmd == "start":
+        rec = record_start(args.day, note="manual", force=args.reset)
+        if rec is None:
+            print(f"Day {args.day} already has a start record; use --reset to replace.")
+            return 1
+        print(f"Start recorded for day {args.day} at {rec['iso']} ({rec['note']}).")
+        return 0
+    if args.timer_cmd == "end":
+        entry = record_end(args.day)
+        if entry is None:
+            print(f"No start record for day {args.day}; nothing to end.")
+            return 1
+        print(
+            f"Day {args.day}: total solving time {format_elapsed(entry['elapsed_seconds'])} "
+            f"({entry['start']['iso']} -> {entry['end']['iso']})."
+        )
+        print("Quoted this duration in log/solving-log.md for the day's entry.")
+        return 0
+    if args.timer_cmd == "show":
+        if not data:
+            print("No timing records yet.")
+            return 0
+        for day in sorted(data, key=int):
+            e = data[day]
+            s, en = e.get("start"), e.get("end")
+            line = f"day {day}: "
+            line += f"start {s['iso']} ({s.get('note','')})" if s else "start -"
+            line += f", end {en['iso']}" if en else ", end -"
+            if "elapsed_seconds" in e:
+                line += f", elapsed {format_elapsed(e['elapsed_seconds'])}"
+            print(line)
+        return 0
+    return 1
+
+
+# ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
 
@@ -397,6 +507,16 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--yes", action="store_true", help="confirm operator authorization")
     s.add_argument("--force", action="store_true", help="override prior-submission guard")
     s.set_defaults(func=cmd_submit)
+
+    s = sub.add_parser("timer", help="per-day solving time records")
+    timer_sub = s.add_subparsers(dest="timer_cmd", required=True)
+    t = timer_sub.add_parser("start", help="record solving start for a day")
+    t.add_argument("day", type=int)
+    t.add_argument("--reset", action="store_true", help="replace an existing start")
+    t = timer_sub.add_parser("end", help="record end + elapsed after live verification")
+    t.add_argument("day", type=int)
+    t = timer_sub.add_parser("show", help="list all timing records")
+    s.set_defaults(func=cmd_timer)
 
     args = p.parse_args(argv)
     try:

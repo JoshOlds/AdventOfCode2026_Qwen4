@@ -46,6 +46,9 @@ local AI autonomy, tool use, and instruction following — not a leaderboard run
 | `python3 aoc.py day N` | Cache puzzle page; print title/URL/part status | none |
 | `python3 aoc.py input N` | Cache personalized input (prints size/hash, never content) | cookie |
 | `python3 aoc.py submit N PART ANSWER --yes` | Submit an answer | cookie |
+| `python3 aoc.py timer start N` | Record solving start (also auto-recorded on first day-page fetch) | none |
+| `python3 aoc.py timer end N` | Record end + elapsed after live verification | none |
+| `python3 aoc.py timer show` | List all timing records | none |
 
 Built-in safeguards (per AGENTS.md):
 
@@ -60,6 +63,9 @@ Built-in safeguards (per AGENTS.md):
   wrong or accepted answer without `--force`.
 - **No puzzle content in tracked files:** only titles, URLs, byte/line counts,
   and hashes are ever printed or logged.
+- **Per-day timing:** `timer start/end` records wall-clock solving time
+  (first engagement → live verification that answers were accepted) in
+  `log/timings.json`; each day's duration is quoted in `log/solving-log.md`.
 
 ## Authentication setup (operator step)
 
@@ -103,6 +109,7 @@ AGENTS.md         # experiment rules (operator-maintained)
 INITIAL_PROMPT.md # original operator prompt (do not modify)
 JOURNAL.md        # persistent experiment log (tracked)
 log/solving-log.md # per-day AI ability journal (tracked; public-facing)
+log/timings.json  # machine-readable per-day solving durations (tracked)
 README.md         # this file
 .gitignore        # keeps private/ inputs/ cache/ logs/ transcripts/ out of Git
 private/          # git-ignored: session.txt (cookie)

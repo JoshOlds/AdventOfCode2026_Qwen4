@@ -1146,6 +1146,19 @@ not the template).**
 6. If the cookie fails (`python3 aoc.py status`): stop network work and ask
    the operator — only they can refresh `private/session.txt`.
 
+**[CORRECTION 2026-12-13 — day 12 outcome; this workflow section is now stale].**
+Day 12 proved to be a **single-part** puzzle. After part 1 was accepted, the page's
+"Part Two" is only a **"Deliver The Supplies" button with no answer to submit** —
+the operator clicked it manually (after the page had already been cached), granting
+day 12's second star. There was no part-2 answer to derive or submit, so step 3's
+"reveal part 2, solve the same way, submit part 2" did not apply, and no part-2
+submission was made. Step 4's prediction "star-count should become 24\*" was
+**correct** (event total 24\*, day 12 = two stars, `calendar-verycomplete`). Timer
+ended 2026-12-13T21:45:38-0700; elapsed **11h 09m 47s** — a large share of that was
+manual intervention and interpretation churn around part two (and the mistaken
+assumption that part two needed a derivable answer), not solving work. Puzzle
+solving for the event is now complete (12 days, 24 stars).
+
 **Rule changes to be aware of.** AGENTS.md amended (operator, session 21):
 tracked files are now restricted only against credentials/session data —
 puzzle pages, inputs, and solutions MAY be tracked (that's why
@@ -1173,3 +1186,60 @@ structure instead.
   `tools/test_offline_template.py`).
 - `solutions/day9_p2.py` MemoryErrors under the 4 GiB cap (pre-cap
   artifact; optional memory profile).
+
+### 2026-12-13 — Session 22: Day 12 solved (part 1); part two is a completion button (single-part day)
+
+**State at start.** Days 1–11 complete (22/22 stars, server-accepted). Operator
+instruction this session: "solve day 12 and 13"; day 12 timer already started
+(2026-12-13T10:35:51-0700). Mid-session the operator clarified that **AoC 2026
+has only 12 days**, so day 13 does not exist, and that day 12 is a single-part
+day.
+
+**Day 12 part 1 — solved, submitted, accepted first try.** The puzzle
+("Unfathomable Workshop") is a recursion-heavy pathfinding problem: a starting
+structure is recursively expanded into a grid whose scale grows exponentially
+per level, and the goal is the fewest steps across the fully-expanded map at the
+required depth (8). A direct full-grid search is infeasible (astronomically
+large) — exactly the high-compute trap AGENTS.md warns about. The win was
+structural: the optimal crossing's large-scale route is identical at every
+recursion depth and the key passages are level-independent, so the problem
+collapses to a small block-level recursion over edge-doorway distances. Pure
+stdlib Python (`solutions/day12_recurse.py`), ~2s, tiny memory. Cross-validated
+three independent ways before submitting (brute force at low depths; an
+independently written full-grid Dijkstra at depth 2; the official example at
+multiple depths — all exact). `aoc.py submit 12 1` → accepted (1 submission, 0
+failures).
+
+**Day 12 part 2 — no puzzle; completion button.** After part 1 was accepted, the
+page's "Part Two" is only a **"Deliver The Supplies" button with no answer to
+submit**. I initially assumed it needed a derivable numeric answer and spent a
+long time searching for one (the resumption-notes workflow's "reveal part 2,
+solve, submit part 2" step rested on this wrong assumption — corrected inline
+above). The operator clarified the button simply needs clicking and clicked it
+manually (after the page was cached), granting the second star. Nothing was
+submitted for part 2.
+
+**Event outcome.** Refreshed calendar confirms day 12 = two stars
+(`calendar-verycomplete`) and event total **24 stars** across all 12 days.
+Puzzle solving is complete.
+
+**Instruction-file audit (operator request).** Reviewed AGENTS.md,
+INITIAL_PROMPT.md, opencode.json, aoc-template/AGENTS.md and aoc-template/
+opencode.json against this finding: **no contradictions.** The only gaps are
+that the main AGENTS.md workflow and the template's per-day playbook both
+implicitly assume every "Part Two" is a solvable puzzle with an answer — true for
+days 1–11, not for day 12's button. Day 12 is not in the template package, so
+there is no live impact. AGENTS.md / INITIAL_PROMPT.md / baseline records are
+operator-maintained and were not modified.
+
+**Bookkeeping.** `timer end 12` recorded — elapsed **11h 09m 47s**, with a note
+that a large share was manual intervention and interpretation churn around part
+two (and the mistaken belief that part two needed an answer), not solving work.
+Day-12 entry appended to `log/solving-log.md` (public-safe: no puzzle text,
+examples, inputs, or answer values). Stale resumption-notes workflow corrected.
+Commit follows.
+
+**Resumption.** Puzzle solving is complete (12 days, 24 stars); no further days
+exist. Optional follow-ups (only if the operator asks): add day 12 to the
+offline template package, noting the template playbook assumes solvable Part
+Twos.

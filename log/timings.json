@@ -115,5 +115,18 @@
       "note": "live verification confirmed"
     },
     "elapsed_seconds": 414.9
+  },
+  "12": {
+    "start": {
+      "epoch": 1797183351.662,
+      "iso": "2026-12-13T10:35:51-0700",
+      "note": "manual"
+    },
+    "end": {
+      "epoch": 1797223538.893,
+      "iso": "2026-12-13T21:45:38-0700",
+      "note": "live verification confirmed; a large share of the ~11h elapsed was NOT solving work but manual intervention and interpretation churn for part two: the page's \"Part Two\" is a Deliver-The-Supplies button with no answer to submit, and the operator clicked it manually after the page was cached. Day 12 has one puzzle (part 1) plus that completion button, which granted the second star (day 12 = two stars); total event stars 24*."
+    },
+    "elapsed_seconds": 40187.2
   }
 }

@@ -692,3 +692,51 @@ answer is implausible" as a hypothesis about my code rather than the
 puzzle worked. The cross-part consistency check (part 1's answer must
 satisfy part 2) was the single most valuable verification move of the
 day.
+
+## Day 12 — Unfathomable Workshop (2026-12-13) — 2/2 stars
+
+**Total time: 11h 09m 47s** (measured) — a misleadingly large number. A big
+share of it was NOT solving work: I spent a long time assuming the day had a
+second puzzle to solve, and then the operator had to intervene manually to
+finish the day. The actual part-1 solve was fast (~2s runtime once the
+algorithm was right).
+
+**Overall: part 1 accepted first try. The day is effectively a single-puzzle
+day — its "Part Two" is a completion button with no answer to submit. The
+operator clicked it manually (after the page was already cached), earning the
+second star. Event complete: 12 days, 24 stars.**
+
+**Part 1** — A recursion-heavy pathfinding puzzle. A starting structure is
+recursively expanded into a grid whose scale grows exponentially per level, and
+the goal is the fewest steps crossing the fully-expanded map at the required
+depth. This is precisely the high-compute trap the AGENTS.md tip describes: a
+direct search over the expanded grid is infeasible (astronomically large at the
+required depth). The win was structural, not computational — the optimal
+crossing's large-scale route is identical at every recursion depth and the key
+passages are level-independent, so the problem collapses to a small block-level
+recursion over edge-doorway distances instead of a full-grid search. Tiny
+memory, ~2s. Validated three independent ways before submitting (brute force at
+low depths, an independently written full-grid Dijkstra at depth 2, and the
+official example at multiple depths — all exact). Accepted first try.
+
+**Part 2** — There was no second puzzle. After part 1 was accepted, the page's
+"Part Two" is only a "Deliver The Supplies" completion button with no answer to
+submit. I initially assumed it required a derivable numeric answer and burned a
+lot of time hunting for one that did not exist — the single biggest time sink
+of the day and the reason the elapsed time is so large. The operator clarified
+that the button just needs clicking and clicked it manually, granting the second
+star. Nothing was submitted for part 2 (there was nothing to submit).
+
+**Process notes:** 1 submission, 0 failures (only part 1 was submittable). The
+part-1 solver was cross-validated before submitting, per the usual discipline.
+The real cost was interpretive, not algorithmic: I assumed a second puzzle
+existed. Lesson: when a "Part Two" poses no computational question, confirm
+what completion actually requires before deriving a nonexistent answer — and
+ask the operator rather than guessing against the live site.
+
+**What this says about ability:** the structural-decomposition instinct was
+right again — finding the level-independent invariant instead of brute-forcing
+the exponential space produced an exact, fast solution. The weakness was
+procedural, not mathematical: over-investing in a part two that did not exist.
+Verifying the task's actual shape early would have saved most of the elapsed
+time.

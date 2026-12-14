@@ -191,22 +191,19 @@ Process-level lessons, deliberately puzzle-agnostic:
 
 1. Verify rule understanding against every official example before coding;
    the examples are the spec.
-2. Cross-check every answer with an independent second implementation
-   (different algorithm or data structures, not a copy-paste).
-3. Verify the verifier: test numeric/combinatorial routines on small
-   hand-checkable cases; make self-tests fail loudly — a skipped or
-   silently-passing self-test is worse than none.
-4. If an answer looks implausible (zero solutions, absurd magnitude,
+2. If an answer looks implausible (zero solutions, absurd magnitude,
    inconsistent with another part's accepted answer), suspect your code
    first — cross-part consistency is a powerful check.
-5. Official examples may underrepresent input scale by orders of magnitude
+3. Official examples may underrepresent input scale by orders of magnitude
    (constants, grid sizes, value ranges). Derive bounds and test constants
    from the actual input, never from the examples.
-6. Ambiguous semantics? Compute both interpretations and see which matches
-   the examples; record the decision.
-7. Shipped solvers written carefully and self-tested tend to be correct on
+4. Shipped solvers written carefully and self-tested tend to be correct on
    first run; bugs concentrate in scratch/verification code. Budget time
    accordingly.
-8. When a search space looks huge, look for structure (independence,
+5. When a search space looks huge, look for structure (independence,
    monotonicity, periodicity, algebraic form) before reaching for more
    compute — see the solving heuristics above.
+6. All puzzles are written to be solvable with a barebones laptop. Solutions
+   should not require large amounts of memory or cpu time. If your solution
+   seems to require this, rethink the approach. There is almost always a way
+   to simplify the complexity.

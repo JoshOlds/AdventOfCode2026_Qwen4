@@ -43,6 +43,19 @@
             "context": 262144,
             "output": 16384
           }
+        },
+        "qwen4-35b-a3b-custom-swift-qwen4-q4-k-xl": {
+          "name": "Swift-Qwen4 35B-A3B UD-Q4_K_XL",
+          "modelID": "qwen4-35b-a3b-custom-swift-qwen4-q4-k-xl",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          }
         }
       }
     }
